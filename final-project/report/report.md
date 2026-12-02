@@ -384,7 +384,7 @@ README contains the required openJiuwen link
 **https://github.com/openJiuwen-ai/jiuwenswarm**.
 
 **Exact final deliverables commit (published 2026-12-02 UTC):**
-`https://github.com/Kaiming5762/finance-ai-mini-demo/commit/c50335ee82f42059086027b6dea897080af06254`.
+`https://github.com/Kaiming5762/finance-ai-mini-demo/commit/de593800bc1a33a959704fcf849b194a4dd5187a`.
 
 Because a commit cannot cite its own hash, the small commit after it only writes
 that URL into `community/contribution-record.md` and this report; no calculation,

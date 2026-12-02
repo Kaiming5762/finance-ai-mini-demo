@@ -19,7 +19,7 @@ This reusable Skill is contributed to the openJiuwen community:
 
 Course repository (public): `https://github.com/Kaiming5762/finance-ai-mini-demo`,  
 folder `final-project/`. Exact final deliverables commit:  
-<https://github.com/Kaiming5762/finance-ai-mini-demo/commit/c50335ee82f42059086027b6dea897080af06254>  
+<https://github.com/Kaiming5762/finance-ai-mini-demo/commit/de593800bc1a33a959704fcf849b194a4dd5187a>  
 (full publication details in `community/contribution-record.md`).
 
 ## What a new user needs

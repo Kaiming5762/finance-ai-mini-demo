@@ -23,8 +23,8 @@ factual; optional routes that were not attempted are marked as such.
 - **Repository URL:** <https://github.com/Kaiming5762/finance-ai-mini-demo>  
   (public fork of `congw729/finance-ai-mini-demo`, folder `final-project/`).
 - **Exact final commit URL:**  
-  <https://github.com/Kaiming5762/finance-ai-mini-demo/commit/c50335ee82f42059086027b6dea897080af06254>
-- **Commit hash:** `c50335ee82f42059086027b6dea897080af06254`
+  <https://github.com/Kaiming5762/finance-ai-mini-demo/commit/de593800bc1a33a959704fcf849b194a4dd5187a>
+- **Commit hash:** `de593800bc1a33a959704fcf849b194a4dd5187a`
 - **Commit message:** `feat: add Loan Offer Compass final project (Loans and financing)`  
   (signed off with `git commit -s`).
 - **Package version:** 1.0.0
