@@ -20,7 +20,6 @@ import csv
 import html
 import json
 import math
-import os
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -163,7 +162,12 @@ def load_offers(path: Path):
             errors.append(
                 f"{label}: 'repayment_type' must be one of {', '.join(REPAYMENT_TYPES)} (got {rtype!r})"
             )
-        lender = (raw.get("lender") or "").strip() or "(unnamed)"
+        lender = (raw.get("lender") or "").strip()
+        if not lender:
+            errors.append(f"{label}: 'lender' is empty")
+        if principal is not None and fixed is not None and pct is not None:
+            if fixed + pct * principal >= principal:
+                errors.append(f"{label}: upfront fees must be less than principal")
 
         if None not in (principal, rate, term, fixed, pct, monthly) and rtype in REPAYMENT_TYPES:
             offers.append({
@@ -178,6 +182,14 @@ def load_offers(path: Path):
                 "repayment_type": rtype,
             })
 
+    filenames = {}
+    for offer in offers:
+        filename = safe_id(offer["offer_id"])
+        if filename.casefold() in filenames:
+            errors.append(f"offer ids {filenames[filename.casefold()]!r} and "
+                          f"{offer['offer_id']!r} produce the same schedule filename")
+        else:
+            filenames[filename.casefold()] = offer["offer_id"]
     checks["validation_errors"] = errors
     if errors:
         raise InputError(
@@ -225,7 +237,7 @@ def load_config(path: Path | None, args) -> dict:
     dti = cfg.get("max_payment_to_income")
     if not isinstance(dti, (int, float)) or not math.isfinite(dti) or not (0 < dti <= 1):
         errors.append(f"config 'max_payment_to_income' must be in (0, 1] (got {dti!r})")
-    if int(cfg.get("periods_per_year", PERIODS_PER_YEAR)) != PERIODS_PER_YEAR:
+    if cfg.get("periods_per_year", PERIODS_PER_YEAR) != PERIODS_PER_YEAR:
         errors.append(
             f"config 'periods_per_year' must be {PERIODS_PER_YEAR}; "
             "this engine supports monthly instalments only"
@@ -740,9 +752,8 @@ def run(args, argv=None) -> dict:
     offers, checks = load_offers(args.offers)
     cfg = load_config(args.config, args)
     out_dir = args.out
-    out_dir.mkdir(parents=True, exist_ok=True)
-
     results = [summarize(o, cfg, args.tol) for o in offers]
+    out_dir.mkdir(parents=True, exist_ok=True)
     affordable = [r["offer_id"] for r in results if r["affordable"]]
     ranking = {
         "by_total_cost_all": [r["offer_id"] for r in sorted(results, key=lambda r: r["total_cost"])],

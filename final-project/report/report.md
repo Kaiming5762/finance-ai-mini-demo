@@ -34,7 +34,7 @@ limit. The decision is which offer costs least among those actually affordable,
 and how much principal the borrower could take before the ceiling binds.
 
 **Why this is useful.** Doing this by hand in a spreadsheet is slow and easy to
-get wrong. The mistakes I see most often are: treating the nominal rate as the
+get wrong. Common comparison mistakes include: treating the nominal rate as the
 effective annual rate, leaving fees out of the cost, comparing a 24-month and a
 36-month offer on total interest alone, using the first payment of an
 equal-principal plan as if it were a level payment, and picking the cheapest
@@ -108,8 +108,8 @@ Two structures are supported: `annuity` (level total payment) and
 instalment clears whatever balance remains, so there is no residual.
 
 The **effective APR** is the IRR of those flows, solved by bisection:
-`APR = 12 * i_IRR` and `EAR = (1 + i_IRR)^12 - 1`. This is the only number that
-puts rates, fees and terms on one footing. **All-in cost** is the undiscounted
+`APR = 12 * i_IRR` and `EAR = (1 + i_IRR)^12 - 1`. These annualised measures
+include fee timing and make the quoted borrowing costs easier to compare. **All-in cost** is the undiscounted
 sum, `sum(outflows) - net_disbursement`, which equals total interest + upfront
 fee + n * monthly_fee. I report both because they answer different questions and
 can rank the offers differently.
@@ -166,10 +166,12 @@ agent:
 desktop agent with the same class of approved local tools (file read/write,
 terminal, Git) that the T1-T3 guides describe for WorkSwarm / JiuwenSwarm. The
 evidence records are the actual outputs of that runtime, not chat text and not
-screenshots from another product. The calculation is plain Python, so
-`python scripts/run_all.py` inside the classroom WorkSwarm app produces the same
-files; if a WorkSwarm UI screenshot is needed, capture the tool panel from that
-run. I do not claim a WorkSwarm UI execution I did not perform.
+screenshots from another product. The calculation can be invoked with
+`python scripts/run_all.py`, but execution in the classroom WorkSwarm app has not
+been demonstrated in the supplied evidence. The brief specifically requires
+WorkSwarm use. If WorkBuddy evidence is not accepted as an equivalent, a separate
+WorkSwarm run with its actual tool records is still needed. I do not claim a
+WorkSwarm execution I did not perform.
 
 ## 4. Result
 
@@ -256,7 +258,10 @@ Appendix F version.
 
 The brief warns that a self-check can repeat the original error and that a second
 agent is not the same as a different method. So `verify.py` re-reads the saved
-schedule CSVs and the original offers CSV, not the engine's `summary.json`, and
+schedule CSVs and the original offers CSV for its calculations. It reads
+`summary.json` as the comparison target, not as the source of the independently
+calculated payment or IRR. When `--config` is supplied, the revised checker also
+reads the original borrower config and checks it against the saved settings. It
 uses different algorithms:
 
 | Quantity | Engine | Independent checker |
@@ -270,9 +275,10 @@ On the saved numbers it checks: `interest_t = opening_t * i`;
 the principal repaid sums to the original principal; the final balance is zero;
 the outflows sum to interest + principal + all monthly fees; all-in cost = total
 interest + all fees = sum(outflows) - net disbursement; `NPV(i_IRR) = 0`; and the
-peak outflow and affordability flag match the saved schedule. The largest
-absolute residual I saw was about `5e-11` currency units against a `1e-6`
-tolerance.
+peak outflow and affordability flag match the saved schedule. Per-period interest
+errors were around `5e-11` currency units; the largest independently solved NPV
+residual in this Python 3.11.3 rerun was `1.668e-9` across the two cases. Both
+are below the `1e-6` tolerance; last-bit residuals can vary by interpreter.
 
 ### 5.2 Compact evaluation record
 
@@ -280,10 +286,10 @@ tolerance.
 |---|---|---|---|:---:|---|
 | Run integrity | saved summary vs offers CSV | 4 offers | 4 | PASS | - |
 | Engine self-checks | 7 identities per offer | 28/28 | 28/28 | PASS | Self-check, not independent |
-| Known answer K1 | 10,000 at 12% p.a., 12 months vs spreadsheet `=PMT(1%,12,10000)` | PMT 888.487886783; total paid 10,661.854641401; interest 661.854641401 | identical to 9 dp | PASS | Reference shares the textbook formula; bisection payment is the cross-check |
+| Known answer K1 | 10,000 at 12% p.a., 12 months vs spreadsheet `=-PMT(1%,12,10000)` | PMT 888.487886783; total paid 10,661.854641401; interest 661.854641401 | identical to 9 dp | PASS | Reference shares the textbook formula; bisection payment is the cross-check |
 | Independent payment | bisection on balance recursion vs engine closed form | equal to 1e-6 | equal (e.g. A2 5,500.449578 both) | PASS | - |
 | Independent APR | Newton IRR vs engine bisection IRR | equal to 1e-8 | equal (e.g. A1 0.069003688 both) | PASS | Newton initially failed; fixed (see 5.4) |
-| NPV at independently solved IRR | NPV = 0 on saved outflows | <= 1e-6 | <= 5e-10 | PASS | - |
+| NPV at independently solved IRR | NPV = 0 on saved outflows | <= 1e-6 | <= 2e-9 in the latest rerun | PASS | Floating-point residual varies by interpreter |
 | Changed inputs C1-C6 | rate +1pp; +2% upfront fee; 36->48 months; +50 monthly fee; cap 3,000 vs 5,000; annuity -> equal-principal | monotonic/finite changes as stated | e.g. fee adds exactly 2,400 to cost and lifts APR 5.990% -> 7.352% while payment is unchanged | PASS | Small sample of 6 cases, not proof of generality |
 | Invalid inputs E1 | 8 malformed CSVs | clear `InputError`, no calculation | 8/8 rejected | PASS | - |
 | Error behaviour E2 | CLI on bad CSV | exit 3, `INPUT ERROR`, no output folder | exactly as expected | PASS | - |
@@ -329,8 +335,12 @@ problem instead of always showing green.
   without APR/EAR, so the report shows both and notes where the rankings differ.
   A3 has the lowest nominal all-in cost only because its term is 24 months; its
   APR is higher than A2's and it fails the affordability gate.
-- **Fee timing is an assumption.** Fees are withheld from the disbursement. A
-  lender who finances the fee produces different flows.
+- **Fee timing and financing amount.** Fees are withheld from the disbursement.
+  The examples hold gross principal fixed, not net cash received: A1 provides
+  HKD 175,500 after fees, while A2 provides HKD 180,000. The HKD 1,277.64 cost
+  difference is valid for these gross-principal offers, not for equal net
+  financing. A borrower who needs exactly HKD 180,000 in cash must increase A1's
+  principal and rerun. A lender who finances the fee produces different flows.
 - **Synthetic data.** No real quotes, no market data and no authenticity check.
   `currency` is a display label with no FX conversion, so Case A and Case B must
   not be compared with each other.
@@ -362,7 +372,7 @@ caller; and the package stores no personal absolute path, cached answer, prior
 approval, secret, API key or model output. All checks and error handling were
 kept, and helper paths resolve relative to the loaded skill directory. It is
 standard library only, so another WorkSwarm user needs Python 3.9+. The licence
-is MIT and reused work is attributed.
+is Apache-2.0 and reused work is attributed.
 
 ### 7.2 Fresh-case execution
 
@@ -383,7 +393,7 @@ Source, README, example, checks and this report are in the **public repository**
 README contains the required openJiuwen link
 **https://github.com/openJiuwen-ai/jiuwenswarm**.
 
-**Exact final deliverables commit (published 2026-12-02 UTC):**
+**Published baseline commit (before this local review, published 2026-12-02 UTC):**
 `https://github.com/Kaiming5762/finance-ai-mini-demo/commit/de593800bc1a33a959704fcf849b194a4dd5187a`.
 
 Because a commit cannot cite its own hash, the small commit after it only writes
@@ -412,7 +422,7 @@ them.
 - Every number here traces to a saved file (`outputs/case_A/summary.json`,
   `comparison.md`, `verification.md`, `outputs/fresh_case_B/...`) and to an
   executable calculation or check. None comes from unpinned chat text.
-- Licence: MIT (inherits the course repository `LICENSE`).
+- Licence: Apache-2.0 (inherits the course repository `LICENSE`).
 
 ## 9. Reproduction and final check
 
@@ -429,11 +439,14 @@ edit one CSV cell (for example the A1 rate from `0.0520` to `0.0620`) and rerun
 into a new folder; the payment and the APR should both rise. The 5-minute
 demonstration script is `demo/demo-script.md`.
 
-Final check: the task and core output are clear and the files are reachable;
-evaluation and an independent check support the main claims and the limits are
-stated; a new-case run shows reuse; the GitHub package is public and carries the
-openJiuwen link; the ZIP has the scripts and no secrets, private data,
-environments or large caches; and the report, demonstration and source agree.
+Review status, 2 December 2026: both cases passed 83/83 checks again on Python
+3.11.3. This local revision corrects the checker description and spreadsheet sign
+convention, distinguishes the residual measures, and includes input-boundary
+fixes without changing the example results. The presentation is complete, as
+reported by the author. The revised source and editable report are published on the GitHub review branch
+`review/loan-submission-20261202`; the previous PDF has not been re-exported. Export this revised Word file to PDF and
+synchronise the final report, source archive and commit before submission. The
+WorkSwarm evidence requirement also needs resolution as described in section 3.
 
 ---
 

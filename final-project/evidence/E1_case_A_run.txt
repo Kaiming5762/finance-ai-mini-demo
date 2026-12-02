@@ -1,9 +1,9 @@
 ==============================================================================
 EXECUTION EVIDENCE | case_A | engine run (loan_compare.py)
 ==============================================================================
-UTC timestamp : 2026-12-02T06:56:26+00:00
+UTC timestamp : 2026-12-02T07:14:15+00:00
 Working dir   : project root (parent of scripts/)
-Python        : 3.13.14 on win32
+Python        : 3.11.3 on win32
 Interpreter   : sys.executable resolved locally; shown as 'python' below
 Command       : python skills/loan-offer-comparison/scripts/loan_compare.py --offers skills/loan-offer-comparison/examples/offers_case_A.csv --config skills/loan-offer-comparison/examples/borrower_case_A.json --out outputs/case_A
 Exit code     : 0

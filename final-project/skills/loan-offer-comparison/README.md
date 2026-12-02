@@ -128,7 +128,7 @@ recorded in the project report rather than hidden.
 - Built with substantial AI assistance (WorkBuddy AI agent: read the course
   brief, wrote and executed the scripts, inspected outputs); the student is
   responsible for all choices and numerical claims, which come from saved files.
-- MIT licence; inherits the course repository `LICENSE`.
+- Apache-2.0 licence; inherits the course repository `LICENSE`.
 - Author: Kaiming Tian, HKUST IEDA, Finance with AI Agents final project, 2026.
 - openJiuwen / JiuwenSwarm: **https://github.com/openJiuwen-ai/jiuwenswarm**
 - Public package: `final-project/` in `Kaiming5762/finance-ai-mini-demo`.

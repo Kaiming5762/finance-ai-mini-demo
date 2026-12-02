@@ -1,6 +1,6 @@
 # Independent verification and evaluation record
 
-Generated: 2026-12-02T06:56:28+00:00 | Checker: `verify.py` | Engine: `loan_compare.py` v1.0.0
+Generated: 2026-12-02T07:14:15+00:00 | Checker: `verify.py` | Engine: `loan_compare.py` v1.0.0
 
 **Result: 83/83 checks passed, 0 failed.**
 
@@ -13,7 +13,7 @@ The naive baseline (pick the lowest headline nominal rate) is recorded so the ra
 
 | Case / input | Method / baseline | Expected / reference | Actual | Pass | Note |
 |---|---|---|---|:---:|---|
-| run integrity | summary.json offer count == offers CSV row count | 4 | 4 | PASS |  |
+| run integrity | offer count and original borrower config match saved run | 4 offers; config matches | 4 offers; config matches=True | PASS | With --config, affordability uses the original config; CLI overrides require a matching config. |
 | run integrity | all engine self-checks pass | True | True | PASS | Engine self-checks are not independent; see the recomputations below. |
 | B1_INDUSTRIAL | schedule row count == term_months | 60 | 60 | PASS | Re-read from the saved schedule CSV. |
 | B1_INDUSTRIAL | interest_t = opening_t * monthly rate | max abs error <= 1e-06 | 4.957e-11 | PASS |  |
@@ -53,7 +53,7 @@ The naive baseline (pick the lowest headline nominal rate) is recorded so the ra
 | B3_LESSOR | final closing balance == 0 | 0 | 0.000e+00 | PASS |  |
 | B3_LESSOR | sum(outflows) = interest + principal + all monthly fees | 662475.000000 | 662475.000000 | PASS |  |
 | B3_LESSOR | equal-principal first outflow | 15050.000000 | 15050.000000 | PASS |  |
-| B3_LESSOR | equal-principal outflow is strictly declining | first > last | 15050.00 > 12553.12 | PASS |  |
+| B3_LESSOR | equal-principal outflow follows the rate and term | first > last | first=15050.00; last=12553.12 | PASS |  |
 | B3_LESSOR | effective APR: Newton IRR vs engine bisection IRR | 0.056287779 | 0.056287779 | PASS | Different root-finding method on the same saved cash flows. |
 | B3_LESSOR | NPV of saved cash flows at independently solved IRR == 0 | \|NPV\| <= 1e-06 | 1.668e-09 | PASS |  |
 | B3_LESSOR | all-in cost == total interest + all fees | 68475.000000 | 68475.000000 | PASS |  |
@@ -77,7 +77,7 @@ The naive baseline (pick the lowest headline nominal rate) is recorded so the ra
 | B4_DIGITAL | affordability flag matches saved peak vs binding ceiling | False | False | PASS |  |
 | baseline | naive lowest-headline-rate pick (from saved summary) | recorded | B1_INDUSTRIAL | PASS | Simple heuristic used as the comparison reference. |
 | baseline | lowest effective APR among all offers | B2_CITY_BANK | B2_CITY_BANK | PASS |  |
-| K1 known answer | reference level payment | 888.487886783 | 888.487886783 | PASS | closed-form ordinary annuity / =PMT(1%,12,10000) in Excel or Google Sheets |
+| K1 known answer | reference level payment | 888.487886783 | 888.487886783 | PASS | ordinary annuity / =-PMT(1%,12,10000) (positive repayment magnitude) |
 | K1 known answer | reference total paid | 10661.854641401 | 10661.854641401 | PASS |  |
 | K1 known answer | reference total interest | 661.854641401 | 661.854641401 | PASS |  |
 | K1 known answer | independent bisection payment vs external reference | 888.487886783 | 888.487886783 | PASS |  |

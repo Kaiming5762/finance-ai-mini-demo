@@ -1,11 +1,11 @@
 [
   {
     "case": "run integrity",
-    "method": "summary.json offer count == offers CSV row count",
-    "expected": "4",
-    "actual": "4",
+    "method": "offer count and original borrower config match saved run",
+    "expected": "4 offers; config matches",
+    "actual": "4 offers; config matches=True",
     "pass": true,
-    "note": ""
+    "note": "With --config, affordability uses the original config; CLI overrides require a matching config."
   },
   {
     "case": "run integrity",
@@ -441,9 +441,9 @@
   },
   {
     "case": "A4_EQUAL_PRINCIPAL",
-    "method": "equal-principal outflow is strictly declining",
+    "method": "equal-principal outflow follows the rate and term",
     "expected": "first > last",
-    "actual": "5915.00 > 5054.58",
+    "actual": "first=5915.00; last=5054.58",
     "pass": true,
     "note": ""
   },
@@ -517,7 +517,7 @@
     "expected": "888.487886783",
     "actual": "888.487886783",
     "pass": true,
-    "note": "closed-form ordinary annuity / =PMT(1%,12,10000) in Excel or Google Sheets"
+    "note": "ordinary annuity / =-PMT(1%,12,10000) (positive repayment magnitude)"
   },
   {
     "case": "K1 known answer",

@@ -1,6 +1,6 @@
 # Independent verification and evaluation record
 
-Generated: 2026-12-02T06:56:27+00:00 | Checker: `verify.py` | Engine: `loan_compare.py` v1.0.0
+Generated: 2026-12-02T07:14:15+00:00 | Checker: `verify.py` | Engine: `loan_compare.py` v1.0.0
 
 **Result: 83/83 checks passed, 0 failed.**
 
@@ -13,7 +13,7 @@ The naive baseline (pick the lowest headline nominal rate) is recorded so the ra
 
 | Case / input | Method / baseline | Expected / reference | Actual | Pass | Note |
 |---|---|---|---|:---:|---|
-| run integrity | summary.json offer count == offers CSV row count | 4 | 4 | PASS |  |
+| run integrity | offer count and original borrower config match saved run | 4 offers; config matches | 4 offers; config matches=True | PASS | With --config, affordability uses the original config; CLI overrides require a matching config. |
 | run integrity | all engine self-checks pass | True | True | PASS | Engine self-checks are not independent; see the recomputations below. |
 | A1_LOW_RATE_FEE | schedule row count == term_months | 36 | 36 | PASS | Re-read from the saved schedule CSV. |
 | A1_LOW_RATE_FEE | interest_t = opening_t * monthly rate | max abs error <= 1e-06 | 5.002e-11 | PASS |  |
@@ -68,7 +68,7 @@ The naive baseline (pick the lowest headline nominal rate) is recorded so the ra
 | A4_EQUAL_PRINCIPAL | final closing balance == 0 | 0 | 0.000e+00 | PASS |  |
 | A4_EQUAL_PRINCIPAL | sum(outflows) = interest + principal + all monthly fees | 197452.500000 | 197452.500000 | PASS |  |
 | A4_EQUAL_PRINCIPAL | equal-principal first outflow | 5915.000000 | 5915.000000 | PASS |  |
-| A4_EQUAL_PRINCIPAL | equal-principal outflow is strictly declining | first > last | 5915.00 > 5054.58 | PASS |  |
+| A4_EQUAL_PRINCIPAL | equal-principal outflow follows the rate and term | first > last | first=5915.00; last=5054.58 | PASS |  |
 | A4_EQUAL_PRINCIPAL | effective APR: Newton IRR vs engine bisection IRR | 0.067405788 | 0.067405788 | PASS | Different root-finding method on the same saved cash flows. |
 | A4_EQUAL_PRINCIPAL | NPV of saved cash flows at independently solved IRR == 0 | \|NPV\| <= 1e-06 | 1.410e-10 | PASS |  |
 | A4_EQUAL_PRINCIPAL | all-in cost == total interest + all fees | 18652.500000 | 18652.500000 | PASS |  |
@@ -77,7 +77,7 @@ The naive baseline (pick the lowest headline nominal rate) is recorded so the ra
 | A4_EQUAL_PRINCIPAL | affordability flag matches saved peak vs binding ceiling | True | True | PASS |  |
 | baseline | naive lowest-headline-rate pick (from saved summary) | recorded | A1_LOW_RATE_FEE | PASS | Simple heuristic used as the comparison reference. |
 | baseline | lowest effective APR among all offers | A2_NO_FEE | A2_NO_FEE | PASS |  |
-| K1 known answer | reference level payment | 888.487886783 | 888.487886783 | PASS | closed-form ordinary annuity / =PMT(1%,12,10000) in Excel or Google Sheets |
+| K1 known answer | reference level payment | 888.487886783 | 888.487886783 | PASS | ordinary annuity / =-PMT(1%,12,10000) (positive repayment magnitude) |
 | K1 known answer | reference total paid | 10661.854641401 | 10661.854641401 | PASS |  |
 | K1 known answer | reference total interest | 661.854641401 | 661.854641401 | PASS |  |
 | K1 known answer | independent bisection payment vs external reference | 888.487886783 | 888.487886783 | PASS |  |

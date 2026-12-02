@@ -1,0 +1,60 @@
+Loan Offer Compass review - 2 December 2026
+
+Input PDF: 4000report.pdf
+SHA256: d26dab77738b0770da397cb35d1c03c1b009514594281788bca79aeb97c8715b
+Identical to the published report/report.pdf; 9 PDF pages.
+
+Current rerun interpreter: Python 3.11.3 on Windows.
+Invocation: python scripts/run_all.py
+Case A engine exit 0; verification 83/83, 0 failed.
+Case B engine exit 0; verification 83/83, 0 failed.
+E1-E4 contain the measured command, timestamp, stdout and return code.
+All eight example offers retain 7/7 internal identities.
+
+Numeric reconciliation at report precision:
+8 offers x 8 metrics = 64/64 agree with the published case results.
+Metrics: peak monthly outflow, total interest, all-in cost, total fees,
+effective APR, EAR, max affordable principal, final monthly outflow.
+Both case rankings agree. These checks compare currency to 2 decimals and
+annualised rates to 3 decimal percentage points; they do not assert bitwise
+floating-point identity across Python versions.
+Independent Newton NPV residuals in this rerun:
+Case A maximum 4.702e-10; Case B maximum 1.668e-9.
+Both below the 1e-6 currency-unit acceptance tolerance.
+
+Additional boundary tests (all eight expected behaviours observed):
+1. Empty lender: INPUT ERROR, exit 3, output folder not created.
+2. Upfront fees exhaust principal: INPUT ERROR, exit 3, no output folder.
+3. IDs A/B and A_B collide as schedule filenames: exit 3, no output folder.
+4. periods_per_year 12.5: exit 3, no output folder.
+5. periods_per_year null: exit 3, no output folder.
+6. Zero-rate equal-principal, 1 month: independent verification 38/38.
+7. Zero-rate equal-principal, 12 months: independent verification 38/38.
+8. Saved budget config tampered: independent checker detects mismatch, exit 5.
+The deliberate failing run in test 8 is the expected negative-test outcome.
+An initial whole-dictionary equality assertion across Python versions failed
+because floating-point residual fields differ; the comparison was corrected
+to match the report's stated display precision, with all 64 metrics passing.
+
+Report corrections:
+- Independent calculations use original offers and saved schedules, while
+  summary.json is read as the comparison target. With --config the revised
+  checker additionally reads and reconciles original borrower settings.
+- Positive payment reference is =-PMT(1%,12,10000); PMT alone is negative
+  when the present value is positive. Payment magnitude remains 888.487886783.
+- Residual measures and interpreter-dependent upper bounds are distinguished.
+- Gross principal is held fixed, not net proceeds: A1 net cash is HKD 175,500,
+  A2 HKD 180,000. The cost difference is not an equal-net-financing comparison.
+- The repository LICENSE is Apache-2.0, not MIT.
+- Template-like claims and unsupported experience wording were reduced;
+  substantial AI assistance remains disclosed. No AI-detector score was measured.
+
+Submission limitations:
+The brief explicitly requires substantive WorkSwarm use. Existing records show
+WorkBuddy, not an evidenced classroom WorkSwarm execution. Instructor acceptance
+or a genuine WorkSwarm run is still needed. The author reports presentation done;
+no new presentation recording has been independently reviewed.
+The revised DOCX/HTML/Markdown are review deliverables. The earlier PDF is
+unchanged and excluded from the review ZIP. Export the revised Word report to
+PDF, resolve the platform-evidence requirement and pin the final matching commit
+before calling the submission complete.

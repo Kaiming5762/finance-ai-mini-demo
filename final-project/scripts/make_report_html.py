@@ -84,12 +84,7 @@ BLOCK_START = re.compile(r"^(#{1,3}\s|>\s|\||```|---$|-\s|\d+\.\s|<!--)")
 
 
 def collect_list(lines: list[str], i: int, prefix: re.Pattern):
-    """Fold wrapped continuation lines into their own list item.
-
-    Without this, each item becomes a separate <ol>/<ul>, so Word restarts
-    numbering at 1 for every item and prints wrapped text as a flush-left
-    paragraph (visible on the original PDF page 3 and in section 6).
-    """
+    """Fold wrapped continuation lines into one list item."""
     items: list[str] = []
     while i < len(lines):
         cur = lines[i].strip()
@@ -198,7 +193,7 @@ def convert(md: str) -> str:
         cut = blocks.index("<hr>")
         cover = "\n".join(blocks[:cut])
         rest = "\n".join(blocks[cut + 1:])
-        body = f'<div class="cover">\n{cover}\n<p class="footer">HKUST IEDA &middot; Finance with AI Agents &middot; Final Project &middot; 10 November 2026</p>\n</div>\n{rest}'
+        body = f'<div class="cover">\n{cover}\n<p class="footer">HKUST IEDA &middot; Finance with AI Agents &middot; Final Project &middot; 2 December 2026</p>\n</div>\n{rest}'
     else:
         body = "\n".join(blocks)
     return (

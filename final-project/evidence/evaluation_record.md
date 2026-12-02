@@ -8,7 +8,7 @@ Run records: `E1`-`E4` in this folder. Totals are from `verify.py`, not from cha
 |---|---|---|:---:|---|---|
 | Case A, `offers_case_A.csv` + `borrower_case_A.json`, 10 Nov 2026 | Run integrity: saved summary vs source CSV | 4 offers, 0 validation errors | 4 offers, 0 errors, 0 duplicates | PASS | - |
 | Case A | Engine's 7 internal identities per offer | 28/28 pass | 28/28 pass | PASS | Self-check; not independent |
-| K1 known answer: 10,000 @ 12% p.a., 12 months, no fees | External spreadsheet reference `=PMT(1%,12,10000)` | PMT 888.487886783; total paid 10,661.854641401; interest 661.854641401 | identical to 9 dp | PASS | Reference shares the textbook annuity formula; the independent bisection payment is the cross-check |
+| K1 known answer: 10,000 @ 12% p.a., 12 months, no fees | External spreadsheet reference `=-PMT(1%,12,10000)` | PMT 888.487886783; total paid 10,661.854641401; interest 661.854641401 | identical to 9 dp | PASS | Reference shares the textbook annuity formula; the independent bisection payment is the cross-check |
 | Case A offers A1-A4 | Independent level payment: bisection on balance recursion vs engine closed form | equal within 1e-6 | equal (A2: 5,500.449578 both) | PASS | - |
 | Case A offers A1-A4 | Independent IRR: Newton with analytic derivative vs engine bisection | equal within 1e-8 | equal (A1: 0.069003688 both) | PASS | Newton initially failed on its stopping rule; fixed, see below |
 | Case A offers A1-A4 | Cash-flow identities + NPV=0 on saved schedule CSVs | max abs error <= 1e-6 | max ~5e-11 | PASS | CSV written at 10 decimals |

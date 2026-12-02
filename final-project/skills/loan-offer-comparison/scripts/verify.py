@@ -46,8 +46,7 @@ def _load_engine():
 ENGINE = _load_engine()
 PPY = 12
 
-# External reference: spreadsheet =PMT(0.01, 12, 10000) and the standard
-# ordinary-annuity formula, independently evaluated before coding the engine.
+# Positive repayment reference: =-PMT(0.01, 12, 10000).
 KNOWN_ANSWER = {
     "principal": 10000.0,
     "annual_nominal_rate": 0.12,
@@ -55,7 +54,7 @@ KNOWN_ANSWER = {
     "reference_payment": 888.4878867834161,
     "reference_total_paid": 10661.854641400994,
     "reference_total_interest": 661.8546414009943,
-    "source": "closed-form ordinary annuity / =PMT(1%,12,10000) in Excel or Google Sheets",
+    "source": "ordinary annuity / =-PMT(1%,12,10000) (positive repayment magnitude)",
 }
 
 
@@ -71,13 +70,7 @@ def npv_newton(rate: float, net: float, outflows: list[float]) -> tuple[float, f
 
 
 def irr_newton(net: float, outflows: list[float], tol: float = 1e-12) -> float:
-    """Monthly IRR by Newton's method -- different algorithm from the engine's bisection.
-
-    The NPV residual is measured in currency units, so convergence uses a
-    relative criterion. A tiny Newton step is itself a converged result: it is
-    returned rather than treated as a failure (a plain absolute epsilon on NPV
-    can oscillate at the last bit of floating-point precision).
-    """
+    """Monthly IRR using Newton's method and a currency-scaled residual tolerance."""
     r = 0.01
     value_tol = tol * max(1.0, net)  # relative to the size of the disbursement
     for _ in range(200):
@@ -151,11 +144,20 @@ def verify_run(offers_path: Path, config_path: Path | None, out_dir: Path, tol: 
     summary = json.loads((out_dir / "summary.json").read_text(encoding="utf-8"))
     raw_offers = read_offers_raw(offers_path)
     cfg = summary["case"]
+    config_matches = True
+    if config_path is not None:
+        with config_path.open("r", encoding="utf-8-sig") as fh:
+            original_cfg = json.load(fh)
+        keys = ("currency", "monthly_budget_cap", "monthly_income",
+                "max_payment_to_income", "periods_per_year")
+        config_matches = all(original_cfg.get(k, cfg.get(k)) == cfg.get(k) for k in keys)
+        cfg = {**cfg, **original_cfg}
 
     rec.add(
-        "run integrity", "summary.json offer count == offers CSV row count",
-        len(raw_offers), len(summary["offers"]),
-        len(raw_offers) == len(summary["offers"]),
+        "run integrity", "offer count and original borrower config match saved run",
+        f"{len(raw_offers)} offers; config matches", f"{len(summary['offers'])} offers; config matches={config_matches}",
+        len(raw_offers) == len(summary["offers"]) and config_matches,
+        "With --config, affordability uses the original config; CLI overrides require a matching config.",
     )
     all_internal = all(
         check["pass"] for offer in summary["offers"] for check in offer["checks"].values()
@@ -223,9 +225,11 @@ def verify_run(offers_path: Path, config_path: Path | None, out_dir: Path, tol: 
             first = P / n + P * i + fee_monthly
             rec.add(oid, "equal-principal first outflow",
                     f"{first:.6f}", f"{outflows[0]:.6f}", approx(outflows[0], first, tol))
-            rec.add(oid, "equal-principal outflow is strictly declining",
-                    "first > last", f"{outflows[0]:.2f} > {outflows[-1]:.2f}",
-                    outflows[0] > outflows[-1])
+            declining = i > 0 and n > 1
+            rec.add(oid, "equal-principal outflow follows the rate and term",
+                    "first > last" if declining else "first == last",
+                    f"first={outflows[0]:.2f}; last={outflows[-1]:.2f}",
+                    outflows[0] > outflows[-1] if declining else approx(outflows[0], outflows[-1], tol))
 
         # independent IRR (Newton)
         indep_irr = irr_newton(net, outflows)

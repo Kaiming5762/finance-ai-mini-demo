@@ -93,6 +93,8 @@ def execute(cmd: list[str], shown: str, log_path: Path, title: str) -> bool:
     print(f"[{title}] exit={proc.returncode} -> {rel(log_path)}")
     if proc.stdout.strip():
         print("    " + proc.stdout.strip().splitlines()[0])
+    if proc.returncode != 0 and proc.stderr.strip():
+        print(proc.stderr.rstrip(), file=sys.stderr)
     return proc.returncode == 0
 
 

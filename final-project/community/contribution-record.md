@@ -1,46 +1,46 @@
 # Community contribution record
 
-Template: `final project_instructions.pdf`, Appendix F. All statements below are  
+Template: `final project_instructions.pdf`, Appendix F. All statements below are
 factual; optional routes that were not attempted are marked as such.
 
 ## Contribution type and what another person can reuse
 
-- **Type:** public GitHub **regular Skill** package (Appendix D). A Team Skill is  
+- **Type:** public GitHub **regular Skill** package (Appendix D). A Team Skill is
   not needed because no agent coordination is part of the reusable capability.
 - **Title:** `loan-offer-comparison` (Loan Offer Compass), version **1.0.0**.
-- **Reusable part:** a tested procedure plus runnable scripts and checks for  
-  comparing amortising loan offers on an all-in cash-flow basis - input  
-  validation, exact amortisation schedules, IRR-based effective APR/EAR,  
-  affordability limits, a naive-baseline comparison and an independent  
-  verification battery. A finished report is an output; the **procedure** is  
+- **Reusable part:** a tested procedure plus runnable scripts and checks for
+  comparing amortising loan offers on an all-in cash-flow basis - input
+  validation, exact amortisation schedules, IRR-based effective APR/EAR,
+  affordability limits, a naive-baseline comparison and an independent
+  verification battery. A finished report is an output; the **procedure** is
   the contribution.
-- **Package location:** `skills/loan-offer-comparison/` in this repository  
-  (`SKILL.md`, `README.md`, `scripts/loan_compare.py`, `scripts/verify.py`,  
+- **Package location:** `skills/loan-offer-comparison/` in this repository
+  (`SKILL.md`, `README.md`, `scripts/loan_compare.py`, `scripts/verify.py`,
   `examples/*.csv`, `examples/*.json`).
 
 ## Public GitHub URL and exact commit
 
-- **Repository URL:** <https://github.com/Kaiming5762/finance-ai-mini-demo>  
+- **Repository URL:** <https://github.com/Kaiming5762/finance-ai-mini-demo>
   (public fork of `congw729/finance-ai-mini-demo`, folder `final-project/`).
-- **Exact final commit URL:**  
+- **Previously published baseline commit URL:**
   <https://github.com/Kaiming5762/finance-ai-mini-demo/commit/de593800bc1a33a959704fcf849b194a4dd5187a>
 - **Commit hash:** `de593800bc1a33a959704fcf849b194a4dd5187a`
-- **Commit message:** `feat: add Loan Offer Compass final project (Loans and financing)`  
+- **Commit message:** `fix: correct case-B currency label, tighten report wording and code comments`
   (signed off with `git commit -s`).
 - **Package version:** 1.0.0
-- **Source ZIP:** `final-project_source.zip` (submitted alongside the report;  
-  generated from the final working tree; contains source, Skill, checks,  
-  examples, report source/exports and docs; excludes secrets, caches and  
+- **Source ZIP:** `final-project_source.zip` (submitted alongside the report;
+  generated from the final working tree; contains source, Skill, checks,
+  examples, report source/exports and docs; excludes secrets, caches and
   environments).
-- **README link to openJiuwen:** <https://github.com/openJiuwen-ai/jiuwenswarm>  
-  appears in `final-project/README.md` (section "openJiuwen community link") and  
+- **README link to openJiuwen:** <https://github.com/openJiuwen-ai/jiuwenswarm>
+  appears in `final-project/README.md` (section "openJiuwen community link") and
   in `skills/loan-offer-comparison/README.md` and `SKILL.md`.
 - **GitHub publication date:** 2026-12-02 (UTC).
 - **Access blocker:** none observed (GitHub reachable, stored credentials used).
-- **Note on the follow-up commit:** a commit can only cite its predecessor, not  
-  itself. The URL above is the commit that contains **all deliverables**. The  
-  small commit immediately after it only writes this URL into this record and  
-  refreshes the exported report; no calculation, evidence, example or numeric  
+- **Note on the follow-up commit:** a commit can only cite its predecessor, not
+  itself. The URL above is the commit that contains **all deliverables**. The
+  small commit immediately after it only writes this URL into this record and
+  refreshes the exported report; no calculation, evidence, example or numeric
   result changed. Both commits were pushed to `main`. Later documentation-only
   commits (for example the verbatim demo narration and checklist) do not change
   any calculation, evidence, example or numeric result.
@@ -48,6 +48,21 @@ factual; optional routes that were not attempted are marked as such.
   redundant code comments were removed and the comparison text now prints the
   case currency instead of a fixed "HKD". Both cases were rerun and still pass
   83/83 checks. No number in the report changed.
+
+## Submission review revision (2 December 2026)
+
+The revision is available on branch `review/loan-submission-20261202` in the same
+public fork. It corrects the licence to Apache-2.0, report method statements,
+spreadsheet signs and residual bounds, and adds stricter input and independent
+config checks. Both cases were rerun with Python 3.11.3: 83/83 each; eight extra
+boundary tests behave as expected. See `evidence/review_20261202.txt`.
+
+The table below describes the original fresh-case execution; this review rerun
+is not claimed to be a new unseen-case test. Current E1-E4 are rerun records.
+The revised DOCX/HTML/Markdown are available, but the older PDF has not been
+re-exported. The review ZIP excludes that outdated PDF. Obtain the final PDF
+and submit the exact matching commit after resolving the WorkSwarm evidence
+requirement. No final-submission-complete claim is made for the review branch.
 
 ## Fresh-run case, invocation, output and verification
 
@@ -65,14 +80,14 @@ factual; optional routes that were not attempted are marked as such.
 
 ## Optional Hub / PR
 
-- **Hub submission:** not attempted (optional, selected Team Skills only). No  
+- **Hub submission:** not attempted (optional, selected Team Skills only). No
   status claimed; this package is a regular Skill, not a Team Skill.
-- **Upstream PR:** not attempted (optional route, Appendix E). No PR was opened,  
+- **Upstream PR:** not attempted (optional route, Appendix E). No PR was opened,
   no CLA signed, no CI run. No status is claimed.
 - GitHub package publication completes the normal course contribution route.
 
 ## Sharing notice
 
-The teaching team may share the submitted GitHub URL with the openJiuwen team.  
-No private data, credentials or personal financial information is contained in  
+The teaching team may share the submitted GitHub URL with the openJiuwen team.
+No private data, credentials or personal financial information is contained in
 the public package. The examples are synthetic teaching data.

@@ -1,8 +1,8 @@
 {
   "engine": "loan-offer-comparison",
   "engine_version": "1.0.0",
-  "generated_utc": "2026-12-02T06:56:27+00:00",
-  "python_version": "3.13.14",
+  "generated_utc": "2026-12-02T07:14:15+00:00",
+  "python_version": "3.11.3",
   "case": {
     "case_id": "case_B_CN_sme_equipment_loan",
     "currency": "CNY",
@@ -50,10 +50,10 @@
       "first_instalment": 11144.933785603478,
       "peak_monthly_outflow": 11144.933785603478,
       "final_monthly_outflow": 11144.933785601257,
-      "total_outflow": 668696.0271362065,
-      "total_interest": 68696.0271362066,
+      "total_outflow": 668696.0271362071,
+      "total_interest": 68696.02713620661,
       "total_fees": 9000.0,
-      "total_cost": 77696.02713620651,
+      "total_cost": 77696.02713620709,
       "irr_monthly": 0.004142146301063576,
       "effective_apr": 0.049705755612762914,
       "effective_ear": 0.05085392415322665,
@@ -78,7 +78,7 @@
           "pass": true
         },
         "principal_repaid_equals_principal": {
-          "difference": -1.1641532182693481e-10,
+          "difference": 0.0,
           "tolerance": 1e-06,
           "pass": true
         },
@@ -88,12 +88,12 @@
           "pass": true
         },
         "payments_equal_interest_plus_principal_plus_fees": {
-          "difference": -1.1641532182693481e-10,
+          "difference": 4.656612873077393e-10,
           "tolerance": 1e-06,
           "pass": true
         },
         "all_in_cost_equals_interest_plus_fees": {
-          "difference": -8.731149137020111e-11,
+          "difference": 4.802132025361061e-10,
           "tolerance": 1e-06,
           "pass": true
         },
@@ -121,10 +121,10 @@
       "first_instalment": 11281.553517301241,
       "peak_monthly_outflow": 11281.55351731049,
       "final_monthly_outflow": 11281.55351731049,
-      "total_outflow": 676893.2110380838,
-      "total_interest": 76893.21103808368,
+      "total_outflow": 676893.2110380831,
+      "total_interest": 76893.21103808364,
       "total_fees": 0.0,
-      "total_cost": 76893.21103808377,
+      "total_cost": 76893.21103808307,
       "irr_monthly": 0.004041666666665833,
       "effective_apr": 0.048499999999989996,
       "effective_ear": 0.049592772123823625,
@@ -149,7 +149,7 @@
           "pass": true
         },
         "principal_repaid_equals_principal": {
-          "difference": 0.0,
+          "difference": 1.1641532182693481e-10,
           "tolerance": 1e-06,
           "pass": true
         },
@@ -159,12 +159,12 @@
           "pass": true
         },
         "payments_equal_interest_plus_principal_plus_fees": {
-          "difference": 1.1641532182693481e-10,
+          "difference": -5.820766091346741e-10,
           "tolerance": 1e-06,
           "pass": true
         },
         "all_in_cost_equals_interest_plus_fees": {
-          "difference": 8.731149137020111e-11,
+          "difference": -5.675246939063072e-10,
           "tolerance": 1e-06,
           "pass": true
         },
@@ -263,10 +263,10 @@
       "first_instalment": 13769.122530340399,
       "peak_monthly_outflow": 13769.122530343953,
       "final_monthly_outflow": 13769.122530343953,
-      "total_outflow": 660917.8814563428,
-      "total_interest": 58037.88145634281,
+      "total_outflow": 660917.8814563429,
+      "total_interest": 58037.88145634284,
       "total_fees": 5880.0,
-      "total_cost": 63917.88145634276,
+      "total_cost": 63917.881456342875,
       "irr_monthly": 0.004230220857067479,
       "effective_apr": 0.05076265028480975,
       "effective_ear": 0.051960518335251615,
@@ -291,7 +291,7 @@
           "pass": true
         },
         "principal_repaid_equals_principal": {
-          "difference": -1.1641532182693481e-10,
+          "difference": 0.0,
           "tolerance": 1e-06,
           "pass": true
         },
@@ -306,7 +306,7 @@
           "pass": true
         },
         "all_in_cost_equals_interest_plus_fees": {
-          "difference": -5.093170329928398e-11,
+          "difference": 3.637978807091713e-11,
           "tolerance": 1e-06,
           "pass": true
         },

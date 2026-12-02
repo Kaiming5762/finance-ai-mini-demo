@@ -1,8 +1,8 @@
 {
   "engine": "loan-offer-comparison",
   "engine_version": "1.0.0",
-  "generated_utc": "2026-12-02T06:56:26+00:00",
-  "python_version": "3.13.14",
+  "generated_utc": "2026-12-02T07:14:15+00:00",
+  "python_version": "3.11.3",
   "case": {
     "case_id": "case_A_HK_personal_loan",
     "currency": "HKD",
@@ -50,10 +50,10 @@
       "first_instalment": 5410.939535598981,
       "peak_monthly_outflow": 5410.939535598981,
       "final_monthly_outflow": 5410.939535597443,
-      "total_outflow": 194793.82328156178,
-      "total_interest": 14793.823281561796,
+      "total_outflow": 194793.8232815617,
+      "total_interest": 14793.823281561798,
       "total_fees": 4500.0,
-      "total_cost": 19293.82328156178,
+      "total_cost": 19293.823281561694,
       "irr_monthly": 0.0057503073211648825,
       "effective_apr": 0.06900368785397859,
       "effective_ear": 0.07122842311347544,
@@ -88,12 +88,12 @@
           "pass": true
         },
         "payments_equal_interest_plus_principal_plus_fees": {
-          "difference": 0.0,
+          "difference": -1.1641532182693481e-10,
           "tolerance": 1e-06,
           "pass": true
         },
         "all_in_cost_equals_interest_plus_fees": {
-          "difference": -1.4551915228366852e-11,
+          "difference": -1.0186340659856796e-10,
           "tolerance": 1e-06,
           "pass": true
         },
@@ -121,10 +121,10 @@
       "first_instalment": 5500.449577782939,
       "peak_monthly_outflow": 5500.449577782939,
       "final_monthly_outflow": 5500.44957778213,
-      "total_outflow": 198016.184800185,
+      "total_outflow": 198016.18480018506,
       "total_interest": 18016.18480018497,
       "total_fees": 0.0,
-      "total_cost": 18016.184800185,
+      "total_cost": 18016.18480018506,
       "irr_monthly": 0.0052500000000179625,
       "effective_apr": 0.06300000000021555,
       "effective_ear": 0.06485133891320638,
@@ -159,12 +159,12 @@
           "pass": true
         },
         "payments_equal_interest_plus_principal_plus_fees": {
-          "difference": 2.9103830456733704e-11,
+          "difference": 8.731149137020111e-11,
           "tolerance": 1e-06,
           "pass": true
         },
         "all_in_cost_equals_interest_plus_fees": {
-          "difference": 3.2741809263825417e-11,
+          "difference": 9.094947017729282e-11,
           "tolerance": 1e-06,
           "pass": true
         },
@@ -192,10 +192,10 @@
       "first_instalment": 8042.753825168813,
       "peak_monthly_outflow": 8042.753825170194,
       "final_monthly_outflow": 8042.753825170194,
-      "total_outflow": 193026.09180405288,
-      "total_interest": 13026.091804052894,
+      "total_outflow": 193026.0918040529,
+      "total_interest": 13026.091804052896,
       "total_fees": 0.0,
-      "total_cost": 13026.091804052878,
+      "total_cost": 13026.091804052907,
       "irr_monthly": 0.0056666666666558285,
       "effective_apr": 0.06799999999986994,
       "effective_ear": 0.0701598802495833,
@@ -220,7 +220,7 @@
           "pass": true
         },
         "principal_repaid_equals_principal": {
-          "difference": 0.0,
+          "difference": 2.9103830456733704e-11,
           "tolerance": 1e-06,
           "pass": true
         },
@@ -230,12 +230,12 @@
           "pass": true
         },
         "payments_equal_interest_plus_principal_plus_fees": {
-          "difference": -2.9103830456733704e-11,
+          "difference": 0.0,
           "tolerance": 1e-06,
           "pass": true
         },
         "all_in_cost_equals_interest_plus_fees": {
-          "difference": -1.6370904631912708e-11,
+          "difference": 1.0913936421275139e-11,
           "tolerance": 1e-06,
           "pass": true
         },

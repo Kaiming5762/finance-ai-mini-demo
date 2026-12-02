@@ -1,14 +1,14 @@
 # Loan Offer Compass - Finance with AI Agents Final Project
 
-**Topic: Loans and financing** (Appendix A of the course brief): *"Compare  
-repayment plans with different rates, fees, terms, and affordability limits.  
+**Topic: Loans and financing** (Appendix A of the course brief): *"Compare
+repayment plans with different rates, fees, terms, and affordability limits.
 Known-answer schedules, cash-flow identities, and changed inputs."*
 
-> For a borrower comparing instalment-loan quotations, this project takes a CSV  
-> of offers plus a borrower affordability config, produces exact amortisation  
-> schedules, an IRR-based effective APR/EAR, an affordability verdict and a  
-> ranking, and is useful because headline nominal rates hide fees and term  
-> effects; I check it with a known-answer reference, an independent second  
+> For a borrower comparing instalment-loan quotations, this project takes a CSV
+> of offers plus a borrower affordability config, produces exact amortisation
+> schedules, an IRR-based effective APR/EAR, an affordability verdict and a
+> ranking, and is useful because headline nominal rates hide fees and term
+> effects; I check it with a known-answer reference, an independent second
 > implementation, cash-flow identities, changed-input and invalid-input cases.
 
 ## openJiuwen community link
@@ -17,10 +17,29 @@ This reusable Skill is contributed to the openJiuwen community:
 
 **<https://github.com/openJiuwen-ai/jiuwenswarm>** (JiuwenSwarm / WorkSwarm)
 
-Course repository (public): `https://github.com/Kaiming5762/finance-ai-mini-demo`,  
-folder `final-project/`. Exact final deliverables commit:  
-<https://github.com/Kaiming5762/finance-ai-mini-demo/commit/de593800bc1a33a959704fcf849b194a4dd5187a>  
+Course repository (public): `https://github.com/Kaiming5762/finance-ai-mini-demo`,
+folder `final-project/`. Previously published baseline commit:
+<https://github.com/Kaiming5762/finance-ai-mini-demo/commit/de593800bc1a33a959704fcf849b194a4dd5187a>
 (full publication details in `community/contribution-record.md`).
+
+## Review revision: 2 December 2026
+
+This revision has passed both 83-check case runs again on Python 3.11.3 and eight
+additional boundary checks. It corrects the spreadsheet sign convention, the
+checker-independence description, the NPV residual bound and the licence name
+(the repository LICENSE is Apache-2.0, not MIT). Example amounts and rankings
+are unchanged at report precision.
+
+The revised report is `report/report.docx` (editable) and `report/report.html` /
+`report/report.md`. **`report/report.pdf` is the previous published version and
+has not been re-exported. Do not submit it as this revision.** Export the revised
+Word report to PDF before final submission and pin the matching source commit.
+The review archive deliberately omits the outdated PDF.
+
+The course brief specifically requires WorkSwarm. Current tool records are from
+WorkBuddy; obtain instructor acceptance or supply an actual classroom WorkSwarm
+run. The presentation has already been completed, as reported by the author.
+AI-assistance disclosure is retained; no detector score is claimed.
 
 ## What a new user needs
 
@@ -35,7 +54,7 @@ folder `final-project/`. Exact final deliverables commit:
 | Outputs               | `outputs/case_A/` and `outputs/fresh_case_B/` - schedules CSV, `summary.json`, `comparison.md`, two SVG charts, `run_log.txt`, `verification.md`                                                                            |
 | Verify                | `python scripts/run_all.py` then open `evidence/` and `outputs/*/verification.md`                                                                                                                                           |
 | Limitations           | Monthly only; nominal all-in cost is undiscounted; fee-withholding is an assumption; synthetic inputs; see `SKILL.md` section 9                                                                                             |
-| Attribution / licence | Original work, MIT; built with substantial AI assistance (WorkBuddy AI agent); no third-party code or data                                                                                                                  |
+| Attribution / licence | Original work, Apache-2.0; built with substantial AI assistance (WorkBuddy AI agent); no third-party code or data                                                                                                                  |
 
 ## One-command reproduction
 
@@ -44,9 +63,9 @@ cd final-project
 python scripts/run_all.py
 ```
 
-This runs the engine and the independent checker for Case A and the fresh Case B,  
-and writes four compact execution-evidence records into `evidence/`.  
-`python scripts/run_all.py --only case_B --case-b-out outputs/a_new_folder`  
+This runs the engine and the independent checker for Case A and the fresh Case B,
+and writes four compact execution-evidence records into `evidence/`.
+`python scripts/run_all.py --only case_B --case-b-out outputs/a_new_folder`
 runs the reuse case alone into a new, unused folder.
 
 ## Folder map
@@ -81,11 +100,11 @@ final-project/
 | A3_SHORT_TERM      |       6.800% |   8,042.75 |   13,026.09 |        6.800% |     NO     |
 | A4_EQUAL_PRINCIPAL |       5.900% |   5,915.00 |   18,652.50 |        6.741% |     YES    |
 
-The naive shortcut picks A1 (lowest headline rate, 5.200%), but its 2.5%  
-arrangement fee lifts the effective APR to 6.900%; the genuinely cheapest  
-**affordable** offer is A2 (HKD 18,016.18 all-in cost, 6.300% APR). A3 has the  
-lowest nominal all-in cost of all four but is unaffordable: its HKD 8,042.75  
-peak instalment exceeds the HKD 6,000 monthly cap. This is the finance problem  
+The naive shortcut picks A1 (lowest headline rate, 5.200%), but its 2.5%
+arrangement fee lifts the effective APR to 6.900%; the genuinely cheapest
+**affordable** offer is A2 (HKD 18,016.18 all-in cost, 6.300% APR). A3 has the
+lowest nominal all-in cost of all four but is unaffordable: its HKD 8,042.75
+peak instalment exceeds the HKD 6,000 monthly cap. This is the finance problem
 the tool solves.
 
 ## Submission items
@@ -101,11 +120,11 @@ the tool solves.
 
 ## Reused work and AI assistance
 
-No third-party code, datasets or tutorial outputs are reused. The annuity and  
-IRR definitions are textbook finance. The course's T1/T2/T3 guides supplied the  
-six-part prompt pattern, the "check before analysing" rule, the standard-library  
-constraint and the Git workflow; they are cited in `report/report.md`. Substantial  
-AI assistance came from a WorkBuddy AI agent that read the brief, wrote and  
-executed the scripts, inspected saved outputs and drafted and exported this  
-report. Every numerical claim is traceable to a saved output file and an  
+No third-party code, datasets or tutorial outputs are reused. The annuity and
+IRR definitions are textbook finance. The course's T1/T2/T3 guides supplied the
+six-part prompt pattern, the "check before analysing" rule, the standard-library
+constraint and the Git workflow; they are cited in `report/report.md`. Substantial
+AI assistance came from a WorkBuddy AI agent that read the brief, wrote and
+executed the scripts, inspected saved outputs and drafted and exported this
+report. Every numerical claim is traceable to a saved output file and an
 executable calculation or check - see `evidence/` and `docs/agent-workflow.md`.
