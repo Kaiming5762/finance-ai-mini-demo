@@ -1,6 +1,6 @@
 # Independent verification and evaluation record
 
-Generated: 2026-11-10T08:17:22+00:00 | Checker: `verify.py` | Engine: `loan_compare.py` v1.0.0
+Generated: 2026-12-02T06:56:27+00:00 | Checker: `verify.py` | Engine: `loan_compare.py` v1.0.0
 
 **Result: 83/83 checks passed, 0 failed.**
 

@@ -1,6 +1,6 @@
 Loan Offer Compass - run log
 ============================
-UTC timestamp      : 2026-11-10T08:17:21+00:00
+UTC timestamp      : 2026-12-02T06:56:26+00:00
 Engine version     : 1.0.0
 Python             : 3.13.14 (win32)
 Command            : skills/loan-offer-comparison/scripts/loan_compare.py --offers skills/loan-offer-comparison/examples/offers_case_A.csv --config skills/loan-offer-comparison/examples/borrower_case_A.json --out outputs/case_A

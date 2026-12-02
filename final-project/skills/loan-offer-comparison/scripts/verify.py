@@ -1,19 +1,13 @@
 #!/usr/bin/env python3
 """Independent verification and evaluation battery for Loan Offer Compass.
 
-This program is deliberately NOT a re-run of loan_compare.py. Where the engine
-uses a closed-form annuity formula and bisection for the IRR, this checker uses
-  * a bisection search on a recursive balance equation for the level payment,
-  * Newton's method with an analytic derivative for the IRR,
-  * the SAVED schedule CSV files as the only source of per-period numbers.
+Re-reads the saved schedule CSVs and uses different algorithms from the engine:
+bisection on a recursive balance equation for the level payment, Newton's method
+with an analytic derivative for the IRR. Also runs a known-answer reference,
+changed-input checks, invalid-input checks and the naive-baseline comparison.
 
-It also runs a small evaluation battery: a known-answer reference case,
-changed-input sensitivity checks, invalid-input/error-behaviour checks, and a
-comparison with the naive "lowest headline rate" baseline.
-
-Usage:
     python verify.py --offers offers.csv --config borrower.json --out outputs/run1
-    python verify.py --battery-only            # just the evaluation battery
+    python verify.py --battery-only
 """
 
 from __future__ import annotations
@@ -192,7 +186,7 @@ def verify_run(offers_path: Path, config_path: Path | None, out_dir: Path, tol: 
             "Re-read from the saved schedule CSV.",
         )
 
-        # --- identity checks computed from the saved CSV ---------------------
+        # identity checks from the saved CSV
         e_interest = max(abs(r["interest"] - r["opening_balance"] * i) for r in rows)
         e_balance = max(abs(r["opening_balance"] - r["principal"] - r["closing_balance"]) for r in rows)
         e_flow = max(abs(r["total_outflow"] - (r["interest"] + r["principal"] + r["monthly_fee"])) for r in rows)
@@ -213,7 +207,7 @@ def verify_run(offers_path: Path, config_path: Path | None, out_dir: Path, tol: 
                 f"{sum_interest + P + fee_monthly * n:.6f}", f"{sum_outflow:.6f}",
                 approx(sum_outflow, sum_interest + P + fee_monthly * n, tol))
 
-        # --- independent payment -------------------------------------------
+        # independent payment
         if rtype == "annuity":
             indep_pmt = payment_by_balance_bisection(P, i, n)
             engine_pmt = saved["level_instalment_ex_fees"]
@@ -233,7 +227,7 @@ def verify_run(offers_path: Path, config_path: Path | None, out_dir: Path, tol: 
                     "first > last", f"{outflows[0]:.2f} > {outflows[-1]:.2f}",
                     outflows[0] > outflows[-1])
 
-        # --- independent IRR (Newton) ---------------------------------------
+        # independent IRR (Newton)
         indep_irr = irr_newton(net, outflows)
         indep_apr = indep_irr * PPY
         rec.add(oid, "effective APR: Newton IRR vs engine bisection IRR",
@@ -244,7 +238,7 @@ def verify_run(offers_path: Path, config_path: Path | None, out_dir: Path, tol: 
         rec.add(oid, "NPV of saved cash flows at independently solved IRR == 0",
                 f"|NPV| <= {tol}", f"{abs(resid):.3e}", abs(resid) <= tol)
 
-        # --- cost and affordability identities ------------------------------
+        # cost and affordability identities
         total_fees = upfront + fee_monthly * n
         rec.add(oid, "all-in cost == total interest + all fees",
                 f"{sum_interest + total_fees:.6f}", f"{saved['total_cost']:.6f}",
@@ -261,7 +255,7 @@ def verify_run(offers_path: Path, config_path: Path | None, out_dir: Path, tol: 
                 str(expected_affordable), str(saved["affordable"]),
                 expected_affordable == saved["affordable"])
 
-    # --- baseline comparison -------------------------------------------------
+    # baseline comparison
     naive = min(summary["offers"], key=lambda r: (r["annual_nominal_rate"], r["offer_id"]))
     rec.add("baseline", "naive lowest-headline-rate pick (from saved summary)",
             "recorded", naive["offer_id"], True,
@@ -297,7 +291,7 @@ def evaluation_battery(rec: Recorder) -> None:
     """Small, hand-checkable evaluation: reference case, changed inputs, error behaviour."""
     tol = 1e-6
 
-    # 1. Known-answer schedule -------------------------------------------------
+    # 1. Known-answer schedule
     k = KNOWN_ANSWER
     ref_offer = _offer(
         principal=k["principal"], annual_nominal_rate=k["annual_nominal_rate"],
@@ -318,7 +312,7 @@ def evaluation_battery(rec: Recorder) -> None:
             f"{k['reference_payment']:.9f}", f"{indep_pmt:.9f}",
             approx(indep_pmt, k["reference_payment"], 1e-8))
 
-    # 2. Changed inputs --------------------------------------------------------
+    # 2. Changed inputs
     base = ENGINE.summarize(_offer(), _cfg(), tol)
     higher_rate = ENGINE.summarize(_offer(annual_nominal_rate=0.0699), _cfg(), tol)
     rec.add("C1 changed input", "+1 percentage point on the nominal rate",
@@ -371,7 +365,7 @@ def evaluation_battery(rec: Recorder) -> None:
             linear["first_instalment"] > linear["final_monthly_outflow"]
             and linear["total_interest"] < base["total_interest"])
 
-    # 3. Invalid inputs / error behaviour -------------------------------------
+    # 3. Invalid inputs and error behaviour
     header = ("offer_id,lender,principal,annual_nominal_rate,term_months,"
               "repayment_type,fee_upfront_fixed,fee_upfront_pct,fee_monthly")
     good = "A,Bank,120000,0.0599,36,annuity,0,0,0"

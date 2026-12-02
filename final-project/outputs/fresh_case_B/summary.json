@@ -1,7 +1,7 @@
 {
   "engine": "loan-offer-comparison",
   "engine_version": "1.0.0",
-  "generated_utc": "2026-11-10T08:17:22+00:00",
+  "generated_utc": "2026-12-02T06:56:27+00:00",
   "python_version": "3.13.14",
   "case": {
     "case_id": "case_B_CN_sme_equipment_loan",

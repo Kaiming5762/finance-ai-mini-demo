@@ -2,19 +2,16 @@
 """One-command reproduction of the Loan Offer Compass final project.
 
 Runs the engine and the independent checker for Case A and/or the fresh Case B,
-captures the REAL stdout/stderr/exit code of each subprocess, and writes compact
-execution-evidence records into evidence/ (the brief allows "two to four readable
-screenshots or equivalent compact records").
+captures the real stdout/stderr/exit code of each subprocess, and writes compact
+evidence records into evidence/.
 
-Usage (from any working directory):
-    python scripts/run_all.py                 # both cases
+    python scripts/run_all.py
     python scripts/run_all.py --only case_A
-    python scripts/run_all.py --only case_B  # fresh-case reuse run
+    python scripts/run_all.py --only case_B
     python scripts/run_all.py --case-b-out outputs/my_new_folder
 
 All spawned commands use paths relative to the project root, and the evidence
-records show the interpreter as the portable token "python". No machine-specific
-absolute path is baked into the project. Pure standard library.
+shows the interpreter as the portable token "python".
 """
 
 from __future__ import annotations

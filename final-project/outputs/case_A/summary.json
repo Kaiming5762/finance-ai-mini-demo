@@ -1,7 +1,7 @@
 {
   "engine": "loan-offer-comparison",
   "engine_version": "1.0.0",
-  "generated_utc": "2026-11-10T08:17:21+00:00",
+  "generated_utc": "2026-12-02T06:56:26+00:00",
   "python_version": "3.13.14",
   "case": {
     "case_id": "case_A_HK_personal_loan",

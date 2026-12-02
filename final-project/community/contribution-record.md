@@ -35,7 +35,7 @@ factual; optional routes that were not attempted are marked as such.
 - **README link to openJiuwen:** <https://github.com/openJiuwen-ai/jiuwenswarm>  
   appears in `final-project/README.md` (section "openJiuwen community link") and  
   in `skills/loan-offer-comparison/README.md` and `SKILL.md`.
-- **GitHub publication date:** 2026-11-10 (UTC).
+- **GitHub publication date:** 2026-12-02 (UTC).
 - **Access blocker:** none observed (GitHub reachable, stored credentials used).
 - **Note on the follow-up commit:** a commit can only cite its predecessor, not  
   itself. The URL above is the commit that contains **all deliverables**. The  
@@ -44,6 +44,10 @@ factual; optional routes that were not attempted are marked as such.
   result changed. Both commits were pushed to `main`. Later documentation-only
   commits (for example the verbatim demo narration and checklist) do not change
   any calculation, evidence, example or numeric result.
+- **Revision note (2026-12-02):** the report wording was rewritten for clarity,
+  redundant code comments were removed and the comparison text now prints the
+  case currency instead of a fixed "HKD". Both cases were rerun and still pass
+  83/83 checks. No number in the report changed.
 
 ## Fresh-run case, invocation, output and verification
 
@@ -56,7 +60,7 @@ factual; optional routes that were not attempted are marked as such.
 | Core result  | Naive lowest-rate pick `B1_INDUSTRIAL` (4.350%) vs lowest effective APR `B2_CITY_BANK` (4.850%) - **disagree**; cheapest offers B3/B4 are unaffordable under the CNY 12,000 cap |
 | Verification | **83/83 checks passed, 0 failed**; 7/7 internal identities per offer; independent bisection-payment and Newton-IRR recomputations agree                                         |
 | Evidence     | `evidence/E3_fresh_case_B_run.txt`, `evidence/E4_changed_inputs_checks.txt`, `outputs/fresh_case_B/run_log.txt`                                                                 |
-| Reuse type   | **Honest self-reproduction by the same author**, not a classmate's peer reuse test. No peer reuse is claimed.                                                                   |
+| Reuse type   | **Self-reproduction by the same author**, not a classmate's peer reuse test. No peer reuse is claimed.                                                                          |
 | Label        | Loaded from source files in a clean setup; **full execution completed**, not merely a load-and-plan check (Appendix D explicitly requires checked execution).                   |
 
 ## Optional Hub / PR

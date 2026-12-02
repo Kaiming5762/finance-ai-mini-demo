@@ -33,6 +33,11 @@ table { border-collapse: collapse; width: 100%; margin: 8pt 0 10pt 0;
 th, td { border: 0.5pt solid #cbd5e1; padding: 3.5pt 4.5pt; vertical-align: top; }
 th { background: #eaf1fb; font-weight: 600; color: #0f2b5b; }
 tr { page-break-inside: avoid; }
+thead { display: table-header-group; }
+/* Wide numeric tables: never break a number or a header word mid-token. */
+table.dense { font-size: 7.8pt; }
+table.dense th, table.dense td { white-space: nowrap; padding: 3pt 3.5pt; }
+.pagebreak { page-break-before: always; }
 code { font-family: Consolas, "Courier New", monospace; font-size: 9pt;
        background: #f1f5f9; padding: 0 2pt; }
 pre { font-family: Consolas, "Courier New", monospace; font-size: 8.7pt;
@@ -73,6 +78,34 @@ def is_separator(line: str) -> bool:
     return bool(re.match(r"^\s*\|?\s*:?-{2,}", line)) and "|" in line
 
 
+# A line that starts a new block. Used to decide whether an indented line is a
+# continuation of the current list item or a fresh block.
+BLOCK_START = re.compile(r"^(#{1,3}\s|>\s|\||```|---$|-\s|\d+\.\s|<!--)")
+
+
+def collect_list(lines: list[str], i: int, prefix: re.Pattern):
+    """Fold wrapped continuation lines into their own list item.
+
+    Without this, each item becomes a separate <ol>/<ul>, so Word restarts
+    numbering at 1 for every item and prints wrapped text as a flush-left
+    paragraph (visible on the original PDF page 3 and in section 6).
+    """
+    items: list[str] = []
+    while i < len(lines):
+        cur = lines[i].strip()
+        if not cur:
+            i += 1
+            continue
+        if not prefix.match(cur):
+            break
+        items.append(prefix.sub("", cur, count=1))
+        i += 1
+        while i < len(lines) and lines[i].strip() and not BLOCK_START.match(lines[i].strip()):
+            items[-1] += " " + lines[i].strip()
+            i += 1
+    return items, i
+
+
 def table_html(lines: list[str]) -> str:
     rows = []
     for line in lines:
@@ -82,7 +115,10 @@ def table_html(lines: list[str]) -> str:
         return ""
     head = rows[0]
     body = rows[2:] if is_separator(lines[1]) else rows[1:]
-    out = ["<table>", "<thead><tr>"]
+    # Tables with 8+ columns are numeric comparisons; the dense style keeps
+    # every figure on one line so Word never splits e.g. "18,016.18".
+    cls = ' class="dense"' if len(head) >= 8 else ""
+    out = [f"<table{cls}>", "<thead><tr>"]
     out += [f"<th>{inline(c)}</th>" for c in head]
     out.append("</tr></thead><tbody>")
     for row in body:
@@ -116,6 +152,10 @@ def convert(md: str) -> str:
             blocks.append("<hr>")
             i += 1
             continue
+        if stripped == "<!-- pagebreak -->":
+            blocks.append('<div class="pagebreak"></div>')
+            i += 1
+            continue
         m = re.match(r"^(#{1,3})\s+(.*)$", stripped)
         if m:
             level = len(m.group(1))
@@ -137,23 +177,15 @@ def convert(md: str) -> str:
             blocks.append(table_html(buf))
             continue
         if re.match(r"^-\s+", stripped):
-            buf = []
-            while i < len(lines) and re.match(r"^-\s+", lines[i].strip()):
-                buf.append(re.sub(r"^-\s+", "", lines[i].strip()))
-                i += 1
-            blocks.append("<ul>" + "".join(f"<li>{inline(x)}</li>" for x in buf) + "</ul>")
+            items, i = collect_list(lines, i, re.compile(r"^-\s+"))
+            blocks.append("<ul>" + "".join(f"<li>{inline(x)}</li>" for x in items) + "</ul>")
             continue
         if re.match(r"^\d+\.\s+", stripped):
-            buf = []
-            while i < len(lines) and re.match(r"^\d+\.\s+", lines[i].strip()):
-                buf.append(re.sub(r"^\d+\.\s+", "", lines[i].strip()))
-                i += 1
-            blocks.append("<ol>" + "".join(f"<li>{inline(x)}</li>" for x in buf) + "</ol>")
+            items, i = collect_list(lines, i, re.compile(r"^\d+\.\s+"))
+            blocks.append("<ol>" + "".join(f"<li>{inline(x)}</li>" for x in items) + "</ol>")
             continue
         buf = []
-        while i < len(lines) and lines[i].strip() and not re.match(
-            r"^(#{1,3}\s|>\s|\||```|---$|-\s|\d+\.\s)", lines[i].strip()
-        ):
+        while i < len(lines) and lines[i].strip() and not BLOCK_START.match(lines[i].strip()):
             buf.append(lines[i].strip())
             i += 1
         if buf:

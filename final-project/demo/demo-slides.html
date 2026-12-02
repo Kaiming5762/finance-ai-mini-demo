@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Loan Offer Compass - 5-minute demonstration of an independently verified loan-offer comparison.">
 <title>Loan Offer Compass - 5-minute demo</title>
 <style>
   :root { --ink:#111827; --muted:#6b7280; --blue:#1d4ed8; --line:#e5e7eb; --bg:#f8fafc; }
   * { box-sizing: border-box; }
   body { margin:0; font-family: "Segoe UI", Calibri, Arial, sans-serif; color:var(--ink);
-         background:var(--bg); scroll-snap-type: y mandatory; overflow-y: scroll; height:100vh; }
+         background:var(--bg); overflow:hidden; }
   .deck { height:100vh; overflow-y:scroll; scroll-snap-type:y mandatory; scroll-behavior:smooth; }
   .slide { min-height:100vh; scroll-snap-align:start; padding:6vh 8vw; display:flex;
            flex-direction:column; justify-content:center; background:#fff;
@@ -24,14 +25,17 @@
   .grid { display:grid; grid-template-columns:1fr 1fr; gap:26px; margin-top:20px; }
   .card { border:1px solid var(--line); border-radius:12px; padding:18px 22px; background:#fcfdff; }
   .card h3 { margin:0 0 8px; font-size:18px; color:var(--blue); }
-  table { border-collapse:collapse; width:100%; font-size:14px; margin-top:14px; }
+  .table-wrap { width:100%; overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; min-width:860px; font-size:14px; margin-top:14px; }
   th, td { border:1px solid var(--line); padding:7px 9px; text-align:left; }
   th { background:#eef2f7; color:#0f2b5b; }
   td.num { text-align:right; font-variant-numeric:tabular-nums; }
   .hi { background:#fef3c7; }
   .bad { color:#b91c1c; font-weight:600; }
   .good { color:#047857; font-weight:600; }
-  img.chart { width:100%; border:1px solid var(--line); border-radius:10px; background:#fff; }
+  img.chart, svg.chart { display:block; width:100%; height:auto;
+         border:1px solid var(--line); border-radius:10px; background:#fff; }
+  .caption { font-size:13px; color:var(--muted); line-height:1.5; margin-top:10px; }
   code { background:#f1f5f9; padding:2px 6px; border-radius:4px; font-size:.88em;
          font-family:Consolas, monospace; }
   .foot { margin-top:26px; color:var(--muted); font-size:14px; }
@@ -39,14 +43,40 @@
   .nav button { width:38px; height:38px; border-radius:50%; border:1px solid var(--line);
                 background:#fff; color:var(--ink); cursor:pointer; font-size:18px; }
   .nav button:hover { background:#eff6ff; border-color:#93c5fd; }
+  .nav button:focus-visible, a:focus-visible { outline:3px solid #93c5fd; outline-offset:2px; }
   .page { position:fixed; left:22px; bottom:24px; color:var(--muted); font-size:13px; z-index:9; }
   a { color:var(--blue); }
+
+  @media (max-width: 900px) {
+    .slide { padding:4vh 5vw; }
+    h1 { font-size:32px; }
+    h2 { font-size:26px; }
+    p, li { font-size:16px; }
+    .big { font-size:18px; }
+    .grid { grid-template-columns:1fr; gap:16px; }
+    .card { padding:14px 16px; }
+    .caption { font-size:12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .deck { scroll-behavior:auto; }
+  }
+  @page { size:landscape; margin:0; }
+  @media print {
+    body { overflow:visible; background:#fff; }
+    .deck { height:auto; overflow:visible; scroll-snap-type:none; }
+    .slide { min-height:0; height:100vh; page-break-after:always; break-after:page;
+             padding:4vh 5vw; border-bottom:none; }
+    .slide:last-child { page-break-after:auto; break-after:auto; }
+    .nav, .page { display:none; }
+    .grid { gap:14px; }
+    h1 { font-size:34px; } h2 { font-size:26px; } p, li { font-size:15px; }
+  }
 </style>
 </head>
 <body>
 <div class="deck" id="deck">
 
-  <section class="slide">
+  <section class="slide" id="s1">
     <div class="kicker">Slide 1 / 5 &middot; 0:00-0:45 &middot; User task</div>
     <h1>Which loan offer is actually cheapest<br>and can I afford it?</h1>
     <p class="big">Four HKD 180,000 personal instalment-loan offers. Different nominal
@@ -68,43 +98,124 @@
     <p class="foot">Live demonstration - single take. If recorded, label it as recorded.</p>
   </section>
 
-  <section class="slide">
+  <section class="slide" id="s2">
     <div class="kicker">Slide 2 / 5 &middot; 0:45-1:45 &middot; Core output</div>
     <h2>Case A result - the headline-rate trap</h2>
-    <table>
-      <tr><th>Offer</th><th>Nominal p.a.</th><th>Peak / month</th><th>All-in cost</th>
-          <th>Effective APR</th><th>Affordable</th></tr>
-      <tr><td>A1_LOW_RATE_FEE</td><td class="num">5.200%</td><td class="num">5,410.94</td>
-          <td class="num">19,293.82</td><td class="num">6.900%</td><td>YES</td></tr>
-      <tr class="hi"><td><strong>A2_NO_FEE</strong></td><td class="num">6.300%</td>
-          <td class="num">5,500.45</td><td class="num"><strong>18,016.18</strong></td>
-          <td class="num"><strong>6.300%</strong></td><td class="good">YES</td></tr>
-      <tr><td>A3_SHORT_TERM</td><td class="num">6.800%</td><td class="num">8,042.75</td>
-          <td class="num">13,026.09</td><td class="num">6.800%</td><td class="bad">NO</td></tr>
-      <tr><td>A4_EQUAL_PRINCIPAL</td><td class="num">5.900%</td><td class="num">5,915.00</td>
-          <td class="num">18,652.50</td><td class="num">6.741%</td><td>YES</td></tr>
-    </table>
-    <p style="margin-top:16px"><strong>Naive pick A1 (5.200%)</strong> &rarr; its 2.5% fee lifts APR
-      to 6.900%. <strong>Cheapest affordable offer is A2.</strong> A3 is cheapest overall but
-      breaks the HKD 6,000 cap by HKD 2,042.75.</p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Offer</th><th>Plan / term</th><th>Nominal p.a.</th><th>Fees (HKD)</th>
+            <th>Peak / month</th><th>All-in cost</th><th>Effective APR</th><th>Affordable</th></tr>
+        <tr><td>A1_LOW_RATE_FEE</td><td>annuity &middot; 36m</td><td class="num">5.200%</td>
+            <td class="num">4,500 upfront (2.5%)</td><td class="num">5,410.94</td>
+            <td class="num">19,293.82</td><td class="num">6.900%</td><td>YES</td></tr>
+        <tr class="hi"><td><strong>A2_NO_FEE</strong></td><td>annuity &middot; 36m</td>
+            <td class="num">6.300%</td><td class="num">none</td><td class="num">5,500.45</td>
+            <td class="num"><strong>18,016.18</strong></td><td class="num"><strong>6.300%</strong></td>
+            <td class="good">YES</td></tr>
+        <tr><td>A3_SHORT_TERM</td><td>annuity &middot; 24m</td><td class="num">6.800%</td>
+            <td class="num">none</td><td class="num">8,042.75</td><td class="num">13,026.09</td>
+            <td class="num">6.800%</td><td class="bad">NO</td></tr>
+        <tr><td>A4_EQUAL_PRINCIPAL</td><td>equal-principal &middot; 36m</td>
+            <td class="num">5.900%</td><td class="num">1,200 upfront + 30/mo</td>
+            <td class="num">5,915.00</td><td class="num">18,652.50</td>
+            <td class="num">6.741%</td><td>YES</td></tr>
+      </table>
+    </div>
+    <p class="caption">All-in cost = interest + upfront fee + monthly fees (principal excluded, undiscounted).
+      Fees are assumed withheld from the disbursement. Affordability is checked against both the
+      HKD 6,000 budget cap and a 35% payment-to-income ceiling; HKD 6,000 is the binding one.</p>
+    <p style="margin-top:14px"><strong>Naive pick A1 (5.200%)</strong> &rarr; its 2.5% upfront fee lifts APR
+      to 6.900%. <strong>A2 is both the cheapest affordable offer and the lowest APR.</strong>
+      A3 has the lowest nominal all-in cost only because it is repaid in 24 months: its APR
+      (6.800%) is higher than A2's and its peak instalment breaks the HKD 6,000 cap by HKD 2,042.75.</p>
     <div class="grid" style="margin-top:14px">
-      <div><img class="chart" src="../outputs/case_A/balance_paths.svg" alt="Remaining balance curves"></div>
-      <div><img class="chart" src="../outputs/case_A/cost_breakdown.svg" alt="All-in cost breakdown"></div>
+      <div><svg class="chart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" role="img" aria-label="Remaining balance by month for the four offers">
+<rect width="560" height="300" fill="#ffffff"/>
+<text x="14" y="24" font-size="15" font-weight="600" fill="#1A2230">Remaining balance by month</text>
+<text x="14" y="42" font-size="10" fill="#6B7280">Case A · HKD · rebuilt from saved schedules; A3 ends at month 24</text>
+<line x1="62" y1="246.0" x2="540" y2="246.0" stroke="#E5E7EB" stroke-width="1"/>
+<text x="54" y="250.0" font-size="10" fill="#6B7280" text-anchor="end">0</text>
+<line x1="62" y1="200.0" x2="540" y2="200.0" stroke="#E5E7EB" stroke-width="1"/>
+<text x="54" y="204.0" font-size="10" fill="#6B7280" text-anchor="end">48k</text>
+<line x1="62" y1="154.0" x2="540" y2="154.0" stroke="#E5E7EB" stroke-width="1"/>
+<text x="54" y="158.0" font-size="10" fill="#6B7280" text-anchor="end">95k</text>
+<line x1="62" y1="108.0" x2="540" y2="108.0" stroke="#E5E7EB" stroke-width="1"/>
+<text x="54" y="112.0" font-size="10" fill="#6B7280" text-anchor="end">142k</text>
+<line x1="62" y1="62.0" x2="540" y2="62.0" stroke="#E5E7EB" stroke-width="1"/>
+<text x="54" y="66.0" font-size="10" fill="#6B7280" text-anchor="end">190k</text>
+<text x="62.0" y="264.0" font-size="10" fill="#6B7280" text-anchor="middle">0</text>
+<text x="141.7" y="264.0" font-size="10" fill="#6B7280" text-anchor="middle">6</text>
+<text x="221.3" y="264.0" font-size="10" fill="#6B7280" text-anchor="middle">12</text>
+<text x="301.0" y="264.0" font-size="10" fill="#6B7280" text-anchor="middle">18</text>
+<text x="380.7" y="264.0" font-size="10" fill="#6B7280" text-anchor="middle">24</text>
+<text x="460.3" y="264.0" font-size="10" fill="#6B7280" text-anchor="middle">30</text>
+<text x="540.0" y="264.0" font-size="10" fill="#6B7280" text-anchor="middle">36</text>
+<line x1="62" y1="246" x2="540" y2="246" stroke="#9CA3AF" stroke-width="1"/>
+<text x="301" y="282" font-size="11" fill="#4A5568" text-anchor="middle">Month</text>
+<polyline points="62.0,71.7 75.3,76.2 88.6,80.7 101.8,85.2 115.1,89.7 128.4,94.3 141.7,98.9 154.9,103.5 168.2,108.1 181.5,112.8 194.8,117.4 208.1,122.1 221.3,126.8 234.6,131.5 247.9,136.3 261.2,141.0 274.4,145.8 287.7,150.6 301.0,155.5 314.3,160.3 327.6,165.2 340.8,170.1 354.1,175.0 367.4,179.9 380.7,184.9 393.9,189.8 407.2,194.8 420.5,199.8 433.8,204.9 447.1,209.9 460.3,215.0 473.6,220.1 486.9,225.3 500.2,230.4 513.4,235.6 526.7,240.8 540.0,246.0" fill="none" stroke="#1E4FA8" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="62.0,71.7 75.3,76.1 88.6,80.5 101.8,85.0 115.1,89.5 128.4,94.0 141.7,98.5 154.9,103.1 168.2,107.6 181.5,112.2 194.8,116.9 208.1,121.5 221.3,126.2 234.6,130.9 247.9,135.6 261.2,140.3 274.4,145.1 287.7,149.9 301.0,154.7 314.3,159.6 327.6,164.5 340.8,169.4 354.1,174.3 367.4,179.2 380.7,184.2 393.9,189.2 407.2,194.2 420.5,199.3 433.8,204.4 447.1,209.5 460.3,214.6 473.6,219.8 486.9,225.0 500.2,230.2 513.4,235.4 526.7,240.7 540.0,246.0" fill="none" stroke="#D9534F" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="62.0,71.7 75.3,78.5 88.6,85.3 101.8,92.2 115.1,99.1 128.4,106.1 141.7,113.1 154.9,120.1 168.2,127.2 181.5,134.3 194.8,141.5 208.1,148.7 221.3,155.9 234.6,163.2 247.9,170.5 261.2,177.8 274.4,185.2 287.7,192.7 301.0,200.2 314.3,207.7 327.6,215.3 340.8,222.9 354.1,230.6 367.4,238.3 380.7,246.0" fill="none" stroke="#3D7BD9" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="62.0,71.7 75.3,76.5 88.6,81.4 101.8,86.2 115.1,91.1 128.4,95.9 141.7,100.7 154.9,105.6 168.2,110.4 181.5,115.3 194.8,120.1 208.1,124.9 221.3,129.8 234.6,134.6 247.9,139.5 261.2,144.3 274.4,149.2 287.7,154.0 301.0,158.8 314.3,163.7 327.6,168.5 340.8,173.4 354.1,178.2 367.4,183.1 380.7,187.9 393.9,192.7 407.2,197.6 420.5,202.4 433.8,207.3 447.1,212.1 460.3,216.9 473.6,221.8 486.9,226.6 500.2,231.5 513.4,236.3 526.7,241.2 540.0,246.0" fill="none" stroke="#8B97A8" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="356" y1="76" x2="378" y2="76" stroke="#1E4FA8" stroke-width="3"/>
+<text x="384" y="80" font-size="10" fill="#4A5568">A1 low rate + fee</text>
+<line x1="356" y1="95" x2="378" y2="95" stroke="#D9534F" stroke-width="3"/>
+<text x="384" y="99" font-size="10" fill="#4A5568">A2 no fee</text>
+<line x1="356" y1="114" x2="378" y2="114" stroke="#3D7BD9" stroke-width="3"/>
+<text x="384" y="118" font-size="10" fill="#4A5568">A3 short term</text>
+<line x1="356" y1="133" x2="378" y2="133" stroke="#8B97A8" stroke-width="3"/>
+<text x="384" y="137" font-size="10" fill="#4A5568">A4 equal principal</text>
+</svg></div>
+      <div><svg class="chart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" role="img" aria-label="All-in cost breakdown by offer">
+<rect width="560" height="300" fill="#ffffff"/>
+<text x="14" y="24" font-size="15" font-weight="600" fill="#1A2230">All-in cost breakdown</text>
+<text x="14" y="42" font-size="10" fill="#6B7280">HKD, nominal · interest + upfront fee + monthly fees (principal excluded)</text>
+<rect x="176" y="52" width="10" height="10" rx="2" fill="#1E4FA8"/>
+<text x="191" y="61" font-size="10" fill="#4A5568">Interest</text>
+<rect x="294" y="52" width="10" height="10" rx="2" fill="#E0A63A"/>
+<text x="309" y="61" font-size="10" fill="#4A5568">Upfront fee</text>
+<rect x="412" y="52" width="10" height="10" rx="2" fill="#D9534F"/>
+<text x="427" y="61" font-size="10" fill="#4A5568">Monthly fees</text>
+<line x1="176.0" y1="78" x2="176.0" y2="252" stroke="#E5E7EB" stroke-width="1"/>
+<text x="176.0" y="268" font-size="10" fill="#6B7280" text-anchor="middle">0k</text>
+<line x1="286.0" y1="78" x2="286.0" y2="252" stroke="#E5E7EB" stroke-width="1"/>
+<text x="286.0" y="268" font-size="10" fill="#6B7280" text-anchor="middle">7k</text>
+<line x1="396.0" y1="78" x2="396.0" y2="252" stroke="#E5E7EB" stroke-width="1"/>
+<text x="396.0" y="268" font-size="10" fill="#6B7280" text-anchor="middle">14k</text>
+<line x1="506.0" y1="78" x2="506.0" y2="252" stroke="#E5E7EB" stroke-width="1"/>
+<text x="506.0" y="268" font-size="10" fill="#6B7280" text-anchor="middle">21k</text>
+<text x="166" y="103" font-size="10" fill="#1A2230" text-anchor="end">A1 low rate + fee</text>
+<rect x="176.00" y="84" width="232.47" height="26" fill="#1E4FA8"/>
+<rect x="408.47" y="84" width="70.71" height="26" fill="#E0A63A"/>
+<text x="487.19" y="102" font-size="11" font-weight="600" fill="#1A2230">19,294</text>
+<text x="166" y="147" font-size="10" fill="#1A2230" text-anchor="end">A2 no fee</text>
+<rect x="176.00" y="128" width="283.11" height="26" fill="#1E4FA8"/>
+<text x="467.11" y="146" font-size="11" font-weight="600" fill="#1A2230">18,016</text>
+<text x="166" y="191" font-size="10" fill="#1A2230" text-anchor="end">A3 short term</text>
+<rect x="176.00" y="172" width="204.70" height="26" fill="#1E4FA8"/>
+<text x="388.70" y="190" font-size="11" font-weight="600" fill="#1A2230">13,026</text>
+<text x="540" y="190" font-size="10" fill="#B91C1C" text-anchor="end">OVER CAP</text>
+<text x="166" y="235" font-size="10" fill="#1A2230" text-anchor="end">A4 equal principal</text>
+<rect x="176.00" y="216" width="257.28" height="26" fill="#1E4FA8"/>
+<rect x="433.28" y="216" width="18.86" height="26" fill="#E0A63A"/>
+<rect x="452.14" y="216" width="16.97" height="26" fill="#D9534F"/>
+<text x="477.11" y="234" font-size="11" font-weight="600" fill="#1A2230">18,652</text>
+<text x="341" y="290" font-size="11" fill="#4A5568" text-anchor="middle">All-in cost (HKD, nominal)</text>
+</svg></div>
     </div>
     <p class="foot">Run: <code>python scripts/run_all.py --only case_A</code> &middot; full output in
       <code>outputs/case_A/comparison.md</code></p>
   </section>
 
-  <section class="slide">
+  <section class="slide" id="s3">
     <div class="kicker">Slide 3 / 5 &middot; 1:45-3:00 &middot; An important check</div>
     <h2>83/83 checks passed - with two different methods</h2>
     <div class="grid">
       <div class="card"><h3>Independent payment</h3>
         <p>Bisection on a recursive balance equation instead of the annuity closed form.
-        A2: <strong>5,500.449578</strong> by both methods.</p></div>
+        A2: <strong>5,500.45</strong> by both methods (5,500.449578 in the log).</p></div>
       <div class="card"><h3>Independent IRR</h3>
         <p>Newton's method with an analytic derivative instead of bisection.
-        A1: <strong>0.069003688</strong> by both methods.</p></div>
+        A1: <strong>6.900%</strong> by both methods (0.069003688 in the log).</p></div>
       <div class="card"><h3>Known answer</h3>
         <p>10,000 at 12% p.a. for 12 months:
         <code>=PMT(1%,12,10000)</code> = <strong>888.487886783</strong>,
@@ -116,14 +227,15 @@
     <p style="margin-top:18px">The checker re-reads the <strong>saved schedule CSVs</strong> and the
       original offers file, checks the cash-flow identities and <code>NPV(IRR) = 0</code>
       (max residual ~5e-11 against 1e-6 tolerance).</p>
-    <p><strong>Honest failure:</strong> the first verification was 11/12 with
-      <code>Newton IRR did not converge</code>; the stopping rule was fixed and the final
-      run reached 83/83. Not hidden.</p>
+    <p><strong>Honest failure:</strong> the first 12-check verification returned 11/12 with
+      <code>Newton IRR did not converge</code>; after fixing the stopping rule, the full
+      83-check battery reached 83/83. Not hidden.</p>
+    <p class="caption">3:00-4:00 is a terminal-only changed-input check (see demo-script.md); there is no slide for that minute.</p>
     <p class="foot">Full tables: <code>outputs/case_A/verification.md</code> &middot;
       <code>evidence/E2_verification.txt</code></p>
   </section>
 
-  <section class="slide">
+  <section class="slide" id="s4">
     <div class="kicker">Slide 4 / 5 &middot; 4:00-4:45 &middot; Reusable component</div>
     <h2>A regular Skill, executed on a fresh case</h2>
     <p><code>skills/loan-offer-comparison/</code> - <code>SKILL.md</code> with YAML name and
@@ -144,7 +256,7 @@
       <code>evidence/E4_changed_inputs_checks.txt</code></p>
   </section>
 
-  <section class="slide">
+  <section class="slide" id="s5">
     <div class="kicker">Slide 5 / 5 &middot; 4:45-5:00 &middot; Where it lives</div>
     <h2>Public package and limitations</h2>
     <div class="grid">
@@ -166,27 +278,54 @@
   </section>
 
 </div>
-<div class="nav"><button id="prev" aria-label="Previous slide">&#8593;</button><button id="next" aria-label="Next slide">&#8595;</button></div>
-<div class="page" id="page">Slide 1 / 5 &middot; use arrow keys or the buttons</div>
+<div class="nav">
+  <button id="prev" type="button" aria-label="Previous slide" title="Previous slide (Up arrow)">&#8593;</button>
+  <button id="next" type="button" aria-label="Next slide" title="Next slide (Down arrow)">&#8595;</button>
+</div>
+<div class="page" id="page">1 / 5 &middot; use arrow keys or the buttons</div>
 <script>
+(function () {
   var deck = document.getElementById('deck');
-  var slides = document.querySelectorAll('.slide');
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
   var label = document.getElementById('page');
-  function go(d) {
-    var i = Math.round(deck.scrollTop / deck.clientHeight) + d;
-    i = Math.max(0, Math.min(slides.length - 1, i));
-    deck.scrollTo({ top: i * deck.clientHeight, behavior: 'smooth' });
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var behavior = reduce ? 'auto' : 'smooth';
+
+  function currentIndex() {
+    var top = deck.getBoundingClientRect().top;
+    var best = 0, distance = Infinity;
+    slides.forEach(function (s, i) {
+      var d = Math.abs(s.getBoundingClientRect().top - top);
+      if (d < distance) { distance = d; best = i; }
+    });
+    return best;
   }
-  document.getElementById('prev').onclick = function(){ go(-1); };
-  document.getElementById('next').onclick = function(){ go(1); };
-  document.addEventListener('keydown', function(e){
+  function setLabel(i) {
+    label.textContent = (i + 1) + ' / ' + slides.length + ' - use arrow keys or the buttons';
+  }
+  function show(i, instant) {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    slides[i].scrollIntoView({ behavior: instant ? 'auto' : behavior, block: 'start' });
+    setLabel(i);
+    if (history.replaceState) history.replaceState(null, '', '#s' + (i + 1));
+  }
+  function go(d) { show(currentIndex() + d); }
+
+  document.getElementById('prev').onclick = function () { go(-1); };
+  document.getElementById('next').onclick = function () { go(1); };
+  document.addEventListener('keydown', function (e) {
     if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(1); }
-    if (e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); go(-1); }
+    else if (e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); go(-1); }
+    else if (e.key === 'Home') { e.preventDefault(); show(0); }
+    else if (e.key === 'End') { e.preventDefault(); show(slides.length - 1); }
   });
-  deck.addEventListener('scroll', function(){
-    var i = Math.round(deck.scrollTop / deck.clientHeight) + 1;
-    label.textContent = 'Slide ' + i + ' / ' + slides.length + ' - use arrow keys or the buttons';
-  });
+  deck.addEventListener('scroll', function () { setLabel(currentIndex()); }, { passive: true });
+
+  var m = /^#s(\d+)$/.exec(location.hash || '');
+  var start = m ? Math.max(0, Math.min(slides.length - 1, parseInt(m[1], 10) - 1)) : 0;
+  setLabel(start);
+  if (start > 0) window.setTimeout(function () { show(start, true); }, 0);
+}());
 </script>
 </body>
 </html>

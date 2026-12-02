@@ -1,27 +1,15 @@
 #!/usr/bin/env python3
-"""Loan Offer Compass -- compare amortising loan offers on an all-in cash-flow basis.
+"""Loan Offer Compass: compare amortising loan offers on an all-in cash-flow basis.
 
-Pure Python standard library. No third-party packages, no network, no credentials.
+Standard library only. Reads a CSV of offers and a borrower config, validates
+the inputs, builds a month-by-month schedule per offer (annuity or
+equal_principal), computes effective APR/EAR from the borrower's cash flows,
+applies the affordability ceiling and ranks the offers.
 
-Given a CSV of loan offers and a small borrower config, this engine
-  * validates every input and stops with an explanation on bad data,
-  * builds an exact month-by-month amortisation schedule per offer
-    (level-payment "annuity" or declining-payment "equal_principal"),
-  * computes the effective APR / EAR from the borrower's actual cash flows
-    (IRR, so upfront and monthly fees are included),
-  * applies a monthly affordability ceiling and a payment-to-income ceiling,
-  * computes the largest principal the borrower could afford on each offer,
-  * ranks offers and compares with the naive "lowest headline rate" shortcut,
-  * writes schedules, JSON, Markdown, SVG charts and a run log.
+Cash flow at t=0 is +(principal - upfront_fee); at t=1..n it is
+-(interest + principal + monthly_fee). APR = 12 * i_IRR,
+EAR = (1 + i_IRR)^12 - 1, all-in cost = sum(outflows) - net disbursement.
 
-Cash-flow convention (borrower's point of view), currency units, monthly periods:
-    t = 0      + (principal - upfront_fee)          net amount received
-    t = 1..n   - (interest + principal + monthly_fee)   instalment outflow
-    APR  = periods_per_year * i_IRR   (nominal annual rate, monthly compounding)
-    EAR  = (1 + i_IRR) ** periods_per_year - 1
-    all-in cost = sum(outflows) - net_received = total interest + all fees
-
-Usage:
     python loan_compare.py --offers offers.csv --config borrower.json --out outputs/run1
 """
 
@@ -42,10 +30,7 @@ PERIODS_PER_YEAR = 12  # monthly instalments only; see LIMITATIONS in SKILL.md
 
 
 def display_path(path: Path | str) -> str:
-    """Render a path relative to the working directory so logs stay portable.
-
-    Keeps machine-specific absolute paths out of committed run logs and evidence.
-    """
+    """Path relative to the working directory, so logs stay portable."""
     p = Path(path)
     try:
         return p.resolve().relative_to(Path.cwd().resolve()).as_posix()
@@ -73,9 +58,7 @@ class InputError(ValueError):
     """Raised when the supplied inputs do not satisfy the declared rules."""
 
 
-# --------------------------------------------------------------------------- #
 # Input handling and validation
-# --------------------------------------------------------------------------- #
 
 def _finite_float(raw, field, row_label, errors, minimum=None, maximum=None):
     """Parse one numeric cell, accumulating errors instead of raising early."""
@@ -257,9 +240,7 @@ def load_config(path: Path | None, args) -> dict:
     return cfg
 
 
-# --------------------------------------------------------------------------- #
 # Financial mathematics
-# --------------------------------------------------------------------------- #
 
 def annuity_payment(principal: float, periodic_rate: float, n: int) -> float:
     """Level instalment (principal + interest) for an ordinary annuity."""
@@ -485,9 +466,7 @@ def safe_id(value: str) -> str:
     return "".join(c if c.isalnum() or c in "-_" else "_" for c in str(value))
 
 
-# --------------------------------------------------------------------------- #
-# Output writers (all plain-text / SVG, no third-party libraries)
-# --------------------------------------------------------------------------- #
+# Output writers (plain text and SVG only)
 
 SCHEDULE_FIELDS = (
     "period", "opening_balance", "interest", "principal", "monthly_fee",
@@ -529,7 +508,7 @@ def write_comparison(path: Path, results: list[dict], cfg: dict, ranking: dict, 
         "`equal_principal` offers the outflow declines over time, so the peak (first month) "
         "is the binding affordability number.",
         "- **All-in cost** = total interest + upfront fee + all monthly fees. It is a nominal "
-        "HKD amount and is *not* adjusted for the timing of cash flows.",
+        f"{cur} amount and is *not* adjusted for the timing of cash flows.",
         "- **Effective APR / EAR** come from the IRR of the borrower's actual cash flows "
         "(net disbursement at t=0, instalments at t=1..n). They are the only figures here "
         "that put fees, rates and terms on one comparable footing.",
@@ -736,9 +715,7 @@ def write_run_log(path: Path, argv, offers_path, config_path, checks, cfg, resul
     path.write_text("\n".join(lines), encoding="utf-8")
 
 
-# --------------------------------------------------------------------------- #
 # Orchestration
-# --------------------------------------------------------------------------- #
 
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
