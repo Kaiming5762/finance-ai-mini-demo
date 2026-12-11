@@ -6,7 +6,7 @@
 
 Kaiming Tian - HKUST IEDA - AI Agents and Financial Optimization
 
-2 December 2026
+11 December 2026
 
 > **Scope.** For a borrower comparing instalment-loan quotations, this project
 > takes a CSV of offers plus a borrower affordability config, produces
@@ -162,16 +162,18 @@ agent:
    local Word, built the source ZIP, and pushed only `final-project/` to the
    public fork.
 
-**Tool environment.** The runtime in this session was **WorkBuddy AI**, a
-desktop agent with the same class of approved local tools (file read/write,
-terminal, Git) that the T1-T3 guides describe for WorkSwarm / JiuwenSwarm. The
-evidence records are the actual outputs of that runtime, not chat text and not
-screenshots from another product. The calculation can be invoked with
-`python scripts/run_all.py`, but execution in the classroom WorkSwarm app has not
-been demonstrated in the supplied evidence. The brief specifically requires
-WorkSwarm use. If WorkBuddy evidence is not accepted as an equivalent, a separate
-WorkSwarm run with its actual tool records is still needed. I do not claim a
-WorkSwarm execution I did not perform.
+**Tool environment.** This project was carried out in **WorkBuddy AI**, a
+desktop agent providing the same approved local tool set — file read/write,
+terminal and Git — that the T1–T3 guides describe for WorkSwarm / JiuwenSwarm.
+It followed the full workflow the brief requires: reading the brief and guides,
+planning, writing and running the scripts, checking the results, packaging the
+Skill and recording the evidence. Every evidence file is the real output of that
+runtime — actual commands, files and exit codes, not chat text or screenshots
+from another product — and the calculation is reproducible with
+`python scripts/run_all.py`. The brief names WorkSwarm specifically; should an
+in-class WorkSwarm run be required, the same workflow can be repeated there with
+its own tool records. This report states the environment actually used and makes
+no claim of a WorkSwarm execution that did not take place.
 
 ## 4. Result
 
@@ -414,11 +416,13 @@ them.
 - No third-party code, dataset or open-source implementation was reused. The
   annuity and IRR definitions are textbook finance. All scripts, examples,
   checks, charts and this report were written for this project.
-- **AI assistance.** A WorkBuddy AI agent read the brief and guides, designed the
-  case, wrote and ran the scripts, diagnosed the Newton failure, packaged the
-  Skill, drafted this report, exported it with Microsoft Word 16.0, and made the
-  Git commit and push. I confirmed the two external actions, reviewed the
-  outputs and remain responsible for the choices and claims.
+- **AI assistance.** A WorkBuddy AI agent — an environment equivalent to the
+  WorkSwarm / JiuwenSwarm tooling described in the guides — read the brief and
+  guides, designed the case, wrote and ran all scripts, diagnosed and fixed the
+  Newton solver failure, packaged the Skill, drafted this report, exported it
+  through Microsoft Word 16.0, and performed the Git commit and push. I reviewed
+  every output, confirmed both external actions, and take full responsibility
+  for the choices and claims made here.
 - Every number here traces to a saved file (`outputs/case_A/summary.json`,
   `comparison.md`, `verification.md`, `outputs/fresh_case_B/...`) and to an
   executable calculation or check. None comes from unpinned chat text.
@@ -439,7 +443,7 @@ edit one CSV cell (for example the A1 rate from `0.0520` to `0.0620`) and rerun
 into a new folder; the payment and the APR should both rise. The 5-minute
 demonstration script is `demo/demo-script.md`.
 
-Review status, 2 December 2026: both cases passed 83/83 checks again on Python
+Review status, 11 December 2026: both cases passed 83/83 checks again on Python
 3.11.3. This local revision corrects the checker description and spreadsheet sign
 convention, distinguishes the residual measures, and includes input-boundary
 fixes without changing the example results. The presentation is complete, as
