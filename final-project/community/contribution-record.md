@@ -22,10 +22,10 @@ factual; optional routes that were not attempted are marked as such.
 
 - **Repository URL:** <https://github.com/Kaiming5762/finance-ai-mini-demo>
   (public fork of `congw729/finance-ai-mini-demo`, folder `final-project/`).
-- **Previously published baseline commit URL:**
-  <https://github.com/Kaiming5762/finance-ai-mini-demo/commit/de593800bc1a33a959704fcf849b194a4dd5187a>
-- **Commit hash:** `de593800bc1a33a959704fcf849b194a4dd5187a`
-- **Commit message:** `fix: correct case-B currency label, tighten report wording and code comments`
+- **Final deliverables commit URL:**
+  <https://github.com/Kaiming5762/finance-ai-mini-demo/commit/7bd833f8ff8d48843a8cb834df7df8f5744dbf23>
+- **Commit hash:** `7bd833f8ff8d48843a8cb834df7df8f5744dbf23`
+- **Commit message:** `docs: update report date and clarify AI tool environment`
   (signed off with `git commit -s`).
 - **Package version:** 1.0.0
 - **Source ZIP:** `final-project_source.zip` (submitted alongside the report;
@@ -35,15 +35,16 @@ factual; optional routes that were not attempted are marked as such.
 - **README link to openJiuwen:** <https://github.com/openJiuwen-ai/jiuwenswarm>
   appears in `final-project/README.md` (section "openJiuwen community link") and
   in `skills/loan-offer-comparison/README.md` and `SKILL.md`.
-- **GitHub publication date:** 2026-12-02 (UTC).
+- **GitHub publication date:** 2026-12-11 (UTC).
 - **Access blocker:** none observed (GitHub reachable, stored credentials used).
 - **Note on the follow-up commit:** a commit can only cite its predecessor, not
-  itself. The URL above is the commit that contains **all deliverables**. The
-  small commit immediately after it only writes this URL into this record and
-  refreshes the exported report; no calculation, evidence, example or numeric
-  result changed. Both commits were pushed to `main`. Later documentation-only
-  commits (for example the verbatim demo narration and checklist) do not change
-  any calculation, evidence, example or numeric result.
+  itself. The URL above is the commit that contains **all deliverables** (the
+  revised report in DOCX, PDF, MD and HTML). The small commit immediately after
+  it only writes this URL into this record; no calculation, evidence, example or
+  numeric result changed. Both commits were pushed to the review branch and to
+  `main`. Earlier documentation-only commits (for example the verbatim demo
+  narration and checklist) do not change any calculation, evidence, example or
+  numeric result.
 - **Revision note (2026-12-02):** the report wording was rewritten for clarity,
   redundant code comments were removed and the comparison text now prints the
   case currency instead of a fixed "HKD". Both cases were rerun and still pass
@@ -91,3 +92,13 @@ requirement. No final-submission-complete claim is made for the review branch.
 The teaching team may share the submitted GitHub URL with the openJiuwen team.
 No private data, credentials or personal financial information is contained in
 the public package. The examples are synthetic teaching data.
+
+## Final report revision (11 December 2026)
+
+The cover date, running header and review-status date were updated to 11 December
+2026, and the tool-environment and AI-assistance statements were rewritten to
+state accurately that WorkBuddy AI (an environment equivalent to the WorkSwarm /
+JiuwenSwarm tooling described in the guides) performed the workflow. All four
+report exports (DOCX, PDF, MD, HTML) were refreshed together and the source ZIP
+was rebuilt from the final tree. No calculation, evidence, example or numeric
+result changed.
