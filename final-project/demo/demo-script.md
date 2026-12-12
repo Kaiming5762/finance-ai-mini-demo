@@ -5,7 +5,8 @@
 **Platform:** any terminal with Python 3.9+ in `final-project/`. No installs, no
 network, no API key.
 **Slides:** `demo/demo-slides.html` (open in a browser **from the `demo/` folder**;
-it contains the two charts via relative paths).
+the two charts are inlined as SVG, so the file is self-contained and needs no
+companion image files).
 **Verbatim narration + full pre-flight checklist:** `demo/demo-narration.md`.
 
 | Time | What to show | Exact action / words |

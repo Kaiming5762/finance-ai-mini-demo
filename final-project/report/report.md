@@ -447,10 +447,11 @@ Review status, 11 December 2026: both cases passed 83/83 checks again on Python
 3.11.3. This local revision corrects the checker description and spreadsheet sign
 convention, distinguishes the residual measures, and includes input-boundary
 fixes without changing the example results. The presentation is complete, as
-reported by the author. The revised source and editable report are published on the GitHub review branch
-`review/loan-submission-20261202`; the previous PDF has not been re-exported. Export this revised Word file to PDF and
-synchronise the final report, source archive and commit before submission. The
-WorkSwarm evidence requirement also needs resolution as described in section 3.
+reported by the author. The final report, source archive and matching commit are
+published together on the GitHub review branch
+`review/loan-submission-20261202` and on `main`, with the report exported in
+DOCX, PDF, HTML and Markdown from the same revision. The WorkSwarm evidence
+requirement also needs resolution as described in section 3.
 
 ---
 

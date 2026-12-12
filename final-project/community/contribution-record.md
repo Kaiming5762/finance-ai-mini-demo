@@ -60,10 +60,11 @@ boundary tests behave as expected. See `evidence/review_20261202.txt`.
 
 The table below describes the original fresh-case execution; this review rerun
 is not claimed to be a new unseen-case test. Current E1-E4 are rerun records.
-The revised DOCX/HTML/Markdown are available, but the older PDF has not been
-re-exported. The review ZIP excludes that outdated PDF. Obtain the final PDF
-and submit the exact matching commit after resolving the WorkSwarm evidence
-requirement. No final-submission-complete claim is made for the review branch.
+The final report was re-exported in DOCX, PDF, HTML and Markdown, and the source
+ZIP was rebuilt from the final working tree so that it contains all four exports
+alongside the matching source. The exact final commit URL is recorded above. The
+WorkSwarm evidence requirement remains as described in the report (section 3);
+instructor acceptance of the equivalent environment is being sought.
 
 ## Fresh-run case, invocation, output and verification
 

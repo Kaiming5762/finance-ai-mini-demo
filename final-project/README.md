@@ -30,11 +30,11 @@ checker-independence description, the NPV residual bound and the licence name
 (the repository LICENSE is Apache-2.0, not MIT). Example amounts and rankings
 are unchanged at report precision.
 
-The revised report is `report/report.docx` (editable) and `report/report.html` /
-`report/report.md`. **`report/report.pdf` is the previous published version and
-has not been re-exported. Do not submit it as this revision.** Export the revised
-Word report to PDF before final submission and pin the matching source commit.
-The review archive deliberately omits the outdated PDF.
+The final report is published in four consistent formats: `report/report.docx`
+(editable), `report/report.pdf`, `report/report.html` and `report/report.md`.
+The PDF was re-exported from the revised Word file, and the source archive
+contains all four exports. The exact matching source commit is recorded in
+`community/contribution-record.md`.
 
 The course brief specifically requires WorkSwarm. Current tool records are from
 WorkBuddy; obtain instructor acceptance or supply an actual classroom WorkSwarm
