@@ -23,9 +23,9 @@ factual; optional routes that were not attempted are marked as such.
 - **Repository URL:** <https://github.com/Kaiming5762/finance-ai-mini-demo>
   (public fork of `congw729/finance-ai-mini-demo`, folder `final-project/`).
 - **Final deliverables commit URL:**
-  <https://github.com/Kaiming5762/finance-ai-mini-demo/commit/7bd833f8ff8d48843a8cb834df7df8f5744dbf23>
-- **Commit hash:** `7bd833f8ff8d48843a8cb834df7df8f5744dbf23`
-- **Commit message:** `docs: update report date and clarify AI tool environment`
+  <https://github.com/Kaiming5762/finance-ai-mini-demo/commit/3e2ad57c60e8fd4b0228ba770ae68639b774f9e4>
+- **Commit hash:** `3e2ad57c60e8fd4b0228ba770ae68639b774f9e4`
+- **Commit message:** `docs: finalise submission docs and re-export report PDF`
   (signed off with `git commit -s`).
 - **Package version:** 1.0.0
 - **Source ZIP:** `final-project_source.zip` (submitted alongside the report;
@@ -35,12 +35,14 @@ factual; optional routes that were not attempted are marked as such.
 - **README link to openJiuwen:** <https://github.com/openJiuwen-ai/jiuwenswarm>
   appears in `final-project/README.md` (section "openJiuwen community link") and
   in `skills/loan-offer-comparison/README.md` and `SKILL.md`.
-- **GitHub publication date:** 2026-12-11 (UTC).
+- **GitHub publication date:** 2026-12-12 (UTC).
 - **Access blocker:** none observed (GitHub reachable, stored credentials used).
 - **Note on the follow-up commit:** a commit can only cite its predecessor, not
   itself. The URL above is the commit that contains **all deliverables** (the
-  revised report in DOCX, PDF, MD and HTML). The small commit immediately after
-  it only writes this URL into this record; no calculation, evidence, example or
+  final report in DOCX, PDF, MD and HTML and the cleaned submission
+  documentation); the source ZIP was rebuilt from the same tree but is submitted
+  alongside the report. The small commit immediately after it only writes this
+  URL into this record and the README; no calculation, evidence, example or
   numeric result changed. Both commits were pushed to the review branch and to
   `main`. Earlier documentation-only commits (for example the verbatim demo
   narration and checklist) do not change any calculation, evidence, example or
@@ -103,3 +105,13 @@ JiuwenSwarm tooling described in the guides) performed the workflow. All four
 report exports (DOCX, PDF, MD, HTML) were refreshed together and the source ZIP
 was rebuilt from the final tree. No calculation, evidence, example or numeric
 result changed.
+
+## Final submission clean-up (12 December 2026)
+
+Stale review-era wording that said the PDF had not been re-exported and should
+not be submitted was removed from the README, the report and this record. The
+report PDF was re-exported from the final DOCX with Microsoft Word 16.0, all
+four report formats were brought into agreement, the demo script now matches the
+self-contained inline-SVG slides, and the source ZIP was rebuilt from the final
+working tree. The exact final commit URL above was then written into this record.
+No calculation, evidence, example or numeric result changed.

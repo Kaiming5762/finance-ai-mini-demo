@@ -18,8 +18,8 @@ This reusable Skill is contributed to the openJiuwen community:
 **<https://github.com/openJiuwen-ai/jiuwenswarm>** (JiuwenSwarm / WorkSwarm)
 
 Course repository (public): `https://github.com/Kaiming5762/finance-ai-mini-demo`,
-folder `final-project/`. Previously published baseline commit:
-<https://github.com/Kaiming5762/finance-ai-mini-demo/commit/de593800bc1a33a959704fcf849b194a4dd5187a>
+folder `final-project/`. Final deliverables commit:
+<https://github.com/Kaiming5762/finance-ai-mini-demo/commit/3e2ad57c60e8fd4b0228ba770ae68639b774f9e4>
 (full publication details in `community/contribution-record.md`).
 
 ## Review revision: 2 December 2026
