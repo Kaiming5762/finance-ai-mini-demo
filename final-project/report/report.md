@@ -399,14 +399,14 @@ Source, README, example, checks and this report are in the **public repository**
 README contains the required openJiuwen link
 **https://github.com/openJiuwen-ai/jiuwenswarm**.
 
-**Published baseline commit (before this local review, published 2026-12-02 UTC):**
-`https://github.com/Kaiming5762/finance-ai-mini-demo/commit/de593800bc1a33a959704fcf849b194a4dd5187a`.
+**Final deliverables commit URL:**
+`https://github.com/Kaiming5762/finance-ai-mini-demo/commit/2e55b491f50592de8ab7c3ad8d6fb7b23338be3a`
 
 Because a commit cannot cite its own hash, the small commit after it only writes
-that URL into `community/contribution-record.md` and this report; no calculation,
-evidence or number changes. The source ZIP, publication date and fresh-run
-evidence are in `community/contribution-record.md`. I did not attempt Hub
-submission or an upstream PR, which are optional, and I claim no status for
+this URL into `community/contribution-record.md`, the README and this report; no
+calculation, evidence or number changes. The source ZIP, publication date and
+fresh-run evidence are in `community/contribution-record.md`. I did not attempt
+Hub submission or an upstream PR, which are optional, and I claim no status for
 them.
 
 ## 8. Attribution and AI assistance
