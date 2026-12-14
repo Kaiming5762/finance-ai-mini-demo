@@ -64,9 +64,11 @@ The table below describes the original fresh-case execution; this review rerun
 is not claimed to be a new unseen-case test. Current E1-E4 are rerun records.
 The final report was re-exported in DOCX, PDF, HTML and Markdown, and the source
 ZIP was rebuilt from the final working tree so that it contains all four exports
-alongside the matching source. The exact final commit URL is recorded above. The
-WorkSwarm evidence requirement remains as described in the report (section 3);
-instructor acceptance of the equivalent environment is being sought.
+alongside the matching source. The exact final commit URL is recorded above. The substantive WorkSwarm requirement is met by the real Case A run recorded in
+`evidence/E5_workswarm_case_A_run.md`, executed inside the WorkSwarm desktop app
+with the course model `deepseek-v4-flash-0731` in a fresh conversation (83/83
+checks; outputs in `outputs/workswarm_case_A/`). E1–E4 remain the original
+WorkBuddy records; no chat text was treated as evidence.
 
 ## Fresh-run case, invocation, output and verification
 
@@ -115,3 +117,14 @@ four report formats were brought into agreement, the demo script now matches the
 self-contained inline-SVG slides, and the source ZIP was rebuilt from the final
 working tree. The exact final commit URL above was then written into this record.
 No calculation, evidence, example or numeric result changed.
+
+## Real WorkSwarm run added (14 December 2026)
+
+A fresh WorkSwarm (JiuwenSwarm desktop app) conversation, using the course model
+`deepseek-v4-flash-0731`, executed the Case A engine and the independent checker.
+Both exited 0; the checker reported 83/83 checks passed. The real command output,
+exit codes and UTC timestamp are recorded in `evidence/E5_workswarm_case_A_run.md`,
+with the run's outputs in `outputs/workswarm_case_A/`. No existing file was
+overwritten and no calculation, example or numeric result changed. The report's
+tool-environment, AI-assistance and review-status statements were updated in all
+four formats to describe both environments accurately.

@@ -36,9 +36,12 @@ The PDF was re-exported from the revised Word file, and the source archive
 contains all four exports. The exact matching source commit is recorded in
 `community/contribution-record.md`.
 
-The course brief specifically requires WorkSwarm. Current tool records are from
-WorkBuddy; obtain instructor acceptance or supply an actual classroom WorkSwarm
-run. The presentation has already been completed, as reported by the author.
+The course brief specifically requires WorkSwarm. The main build used WorkBuddy,
+and a separate real Case A run was then performed inside WorkSwarm (the
+JiuwenSwarm desktop app) with the course model `deepseek-v4-flash-0731`; its
+execution record is `evidence/E5_workswarm_case_A_run.md` (83/83 checks) with
+outputs in `outputs/workswarm_case_A/`. E1–E4 remain the original WorkBuddy
+records. The presentation has already been completed, as reported by the author.
 AI-assistance disclosure is retained; no detector score is claimed.
 
 ## What a new user needs

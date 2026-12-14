@@ -162,18 +162,22 @@ agent:
    local Word, built the source ZIP, and pushed only `final-project/` to the
    public fork.
 
-**Tool environment.** This project was carried out in **WorkBuddy AI**, a
+**Tool environment.** The main build was carried out in **WorkBuddy AI**, a
 desktop agent providing the same approved local tool set — file read/write,
 terminal and Git — that the T1–T3 guides describe for WorkSwarm / JiuwenSwarm.
 It followed the full workflow the brief requires: reading the brief and guides,
 planning, writing and running the scripts, checking the results, packaging the
-Skill and recording the evidence. Every evidence file is the real output of that
-runtime — actual commands, files and exit codes, not chat text or screenshots
-from another product — and the calculation is reproducible with
-`python scripts/run_all.py`. The brief names WorkSwarm specifically; should an
-in-class WorkSwarm run be required, the same workflow can be repeated there with
-its own tool records. This report states the environment actually used and makes
-no claim of a WorkSwarm execution that did not take place.
+Skill and recording the evidence. E1–E4 are the real outputs of that runtime —
+actual commands, files and exit codes, not chat text or screenshots — and the
+calculation is reproducible with `python scripts/run_all.py`. In addition, a real
+Case A run was subsequently performed **inside WorkSwarm (the JiuwenSwarm
+desktop app)** in a fresh conversation using the course model
+`deepseek-v4-flash-0731`: both the engine and the independent checker were
+executed there, the checker reported 83/83 checks passed, and the fresh outputs
+and a separate evidence record were saved as `outputs/workswarm_case_A/` and
+`evidence/E5_workswarm_case_A_run.md`. That run overwrote no existing file, and
+no chat text was used as evidence. The report therefore records both environments
+truthfully and makes no claim of a WorkSwarm execution that did not take place.
 
 ## 4. Result
 
@@ -422,7 +426,9 @@ them.
   Newton solver failure, packaged the Skill, drafted this report, exported it
   through Microsoft Word 16.0, and performed the Git commit and push. I reviewed
   every output, confirmed both external actions, and take full responsibility
-  for the choices and claims made here.
+  for the choices and claims made here. A subsequent real Case A run was also
+  performed inside WorkSwarm itself, with its own tool record in
+  `evidence/E5_workswarm_case_A_run.md`.
 - Every number here traces to a saved file (`outputs/case_A/summary.json`,
   `comparison.md`, `verification.md`, `outputs/fresh_case_B/...`) and to an
   executable calculation or check. None comes from unpinned chat text.
@@ -450,8 +456,9 @@ fixes without changing the example results. The presentation is complete, as
 reported by the author. The final report, source archive and matching commit are
 published together on the GitHub review branch
 `review/loan-submission-20261202` and on `main`, with the report exported in
-DOCX, PDF, HTML and Markdown from the same revision. The WorkSwarm evidence
-requirement also needs resolution as described in section 3.
+DOCX, PDF, HTML and Markdown from the same revision. The substantive WorkSwarm-use requirement is met
+by the real WorkSwarm Case A run recorded in `evidence/E5_workswarm_case_A_run.md`
+(83/83 checks) and described in section 3.
 
 ---
 
