@@ -23,9 +23,9 @@ factual; optional routes that were not attempted are marked as such.
 - **Repository URL:** <https://github.com/Kaiming5762/finance-ai-mini-demo>
   (public fork of `congw729/finance-ai-mini-demo`, folder `final-project/`).
 - **Final deliverables commit URL:**
-  <https://github.com/Kaiming5762/finance-ai-mini-demo/commit/3e2ad57c60e8fd4b0228ba770ae68639b774f9e4>
-- **Commit hash:** `3e2ad57c60e8fd4b0228ba770ae68639b774f9e4`
-- **Commit message:** `docs: finalise submission docs and re-export report PDF`
+  <https://github.com/Kaiming5762/finance-ai-mini-demo/commit/2e55b491f50592de8ab7c3ad8d6fb7b23338be3a>
+- **Commit hash:** `2e55b491f50592de8ab7c3ad8d6fb7b23338be3a`
+- **Commit message:** `evidence: add real WorkSwarm Case A run and update report`
   (signed off with `git commit -s`).
 - **Package version:** 1.0.0
 - **Source ZIP:** `final-project_source.zip` (submitted alongside the report;
@@ -35,7 +35,7 @@ factual; optional routes that were not attempted are marked as such.
 - **README link to openJiuwen:** <https://github.com/openJiuwen-ai/jiuwenswarm>
   appears in `final-project/README.md` (section "openJiuwen community link") and
   in `skills/loan-offer-comparison/README.md` and `SKILL.md`.
-- **GitHub publication date:** 2026-12-12 (UTC).
+- **GitHub publication date:** 2026-12-14 (UTC).
 - **Access blocker:** none observed (GitHub reachable, stored credentials used).
 - **Note on the follow-up commit:** a commit can only cite its predecessor, not
   itself. The URL above is the commit that contains **all deliverables** (the
